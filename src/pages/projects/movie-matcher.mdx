@@ -1,7 +1,7 @@
 ---
 layout: '../../layouts/Layout.astro'
-title: 'Movie Match — Swipe on Movies Together'
-description: 'Full-stack app where two people swipe on movies in real time over Socket.IO, with a content-based recommender that updates on every swipe.'
+title: 'Movie Match — A Live Multiplayer Movie Guessing Game'
+description: 'Real-time multiplayer game where players race to name a movie from a pixelated poster, a still or a redacted plot. Server-authoritative, cheat-resistant, 115 tests.'
 ---
 
 <div class="max-w-4xl mx-auto py-12 px-6">
@@ -9,14 +9,15 @@ description: 'Full-stack app where two people swipe on movies in real time over 
   {/* Project Header */}
   <header class="mb-12 border-b border-slate-900 pb-8">
     <div class="flex flex-wrap gap-2 mb-4">
-      <span class="px-2.5 py-1 bg-purple-950/80 border border-purple-500/20 rounded-full text-xs font-semibold text-purple-400">Full-stack app</span>
-      <span class="px-2.5 py-1 bg-slate-900 border border-slate-850 rounded-full text-xs font-semibold text-slate-400 font-mono">React · Node/Express · Socket.IO · SQLite</span>
+      <span class="px-2.5 py-1 bg-purple-950/80 border border-purple-500/20 rounded-full text-xs font-semibold text-purple-400">Real-time game</span>
+      <span class="px-2.5 py-1 bg-slate-900 border border-slate-850 rounded-full text-xs font-semibold text-slate-400 font-mono">React · Node/Express · Socket.IO · TMDB</span>
+      <span class="px-2.5 py-1 bg-amber-950/60 border border-amber-500/20 rounded-full text-xs font-semibold text-amber-400">In progress</span>
     </div>
     <h1 class="text-4xl sm:text-5xl font-display font-extrabold text-white mb-4 leading-tight">
       Movie Match
     </h1>
     <p class="text-lg text-slate-400 leading-relaxed font-sans max-w-3xl">
-      Picking a movie with someone else takes forever. In Movie Match, two people join a room with a 6-character code and swipe through movies on their own phones. When you both swipe right on the same one, it's a match. The deck re-ranks after every swipe based on what you've liked and passed.
+      A live multiplayer guessing game. Someone creates a room, friends join with a short code, and everyone races to name the movie from a clue that gets clearer every few seconds: a pixelated poster, a single still frame, or a plot summary with the names blanked out. Faster correct answers score more.
     </p>
     <div class="flex flex-wrap gap-4 mt-6">
       <a href="https://github.com/GIlbertoRCP/movie_match" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-purple-400 hover:underline font-mono">GitHub / movie_match ↗</a>
@@ -26,67 +27,70 @@ description: 'Full-stack app where two people swipe on movies in real time over 
   {/* Content Grid */}
   <div class="space-y-16 text-[15px] text-slate-300 leading-relaxed">
 
-    {/* Section 1: How a session works */}
+    {/* Section 1: Why the rebuild */}
     <div class="space-y-4">
       <h2 class="text-2xl font-display font-extrabold text-white flex items-center gap-2">
-        <span class="text-purple-500 text-xl font-mono">01/</span> How a Session Works
+        <span class="text-purple-500 text-xl font-mono">01/</span> Why I Rebuilt It
+      </h2>
+      <p>
+        This started as a "swipe on movies together" app. It had grown accounts, watchlists, several modes and a "two-tower" recommender that was really hand-set weights, and features were being added faster than any of them got finished. So I wrote a pivot plan with a short, fixed scope, deleted most of the old code, and rebuilt it as a game with a clear "done" checklist. Nothing outside that list gets built until the checklist is complete.
+      </p>
+    </div>
+
+    {/* Section 2: Server */}
+    <div class="space-y-4">
+      <h2 class="text-2xl font-display font-extrabold text-white flex items-center gap-2">
+        <span class="text-purple-500 text-xl font-mono">02/</span> The Server Is the Referee
+      </h2>
+      <p>In a game with prizes for speed, the browser can't be trusted, so the server decides everything:</p>
+      <ul class="space-y-3.5">
+        <li class="flex items-start gap-3"><span class="text-purple-500 mt-1">✓</span><div><strong class="text-white">One source of truth.</strong> Each room is a pure reducer: every change is <code class="text-purple-300">reduce(state, event)</code> with the time passed in. That makes the whole game testable without sockets or real timers.</div></li>
+        <li class="flex items-start gap-3"><span class="text-purple-500 mt-1">✓</span><div><strong class="text-white">Timers live on the server.</strong> Clients get the deadline and the server's clock and just draw the countdown, so a slow or tampered client can't buy extra time.</div></li>
+        <li class="flex items-start gap-3"><span class="text-purple-500 mt-1">✓</span><div><strong class="text-white">No answers on the wire.</strong> Players only ever receive a view of the room that leaves out the answer until the reveal, and nothing about future rounds.</div></li>
+        <li class="flex items-start gap-3"><span class="text-purple-500 mt-1">✓</span><div><strong class="text-white">Reconnects keep your seat.</strong> If you drop, your seat and score are held for 30 seconds and a session token gets you back in. Opening a second tab moves your seat there.</div></li>
+      </ul>
+    </div>
+
+    {/* Section 3: Clues */}
+    <div class="space-y-4">
+      <h2 class="text-2xl font-display font-extrabold text-white flex items-center gap-2">
+        <span class="text-purple-500 text-xl font-mono">03/</span> Making Clues You Can't Cheat
       </h2>
       <div class="grid sm:grid-cols-3 gap-4 pt-2">
         <div class="bg-slate-950 border border-slate-850 rounded-xl p-5 space-y-2">
-          <div class="font-mono text-xs text-purple-400 font-bold">1. Create a room</div>
-          <p class="text-sm text-slate-400">The host gets a 6-character code. The server saves the room in SQLite and puts the host's socket in it.</p>
+          <div class="font-mono text-xs text-purple-400 font-bold">Pixelated poster</div>
+          <p class="text-sm text-slate-400">Five mosaic levels, from 6 to 40 blocks wide. Even the clearest guessing level keeps the printed title unreadable.</p>
         </div>
         <div class="bg-slate-950 border border-slate-850 rounded-xl p-5 space-y-2">
-          <div class="font-mono text-xs text-blue-400 font-bold">2. Swipe</div>
-          <p class="text-sm text-slate-400">Each person swipes at their own pace. A right swipe sends a <code class="text-blue-300">swipe_movie</code> event and the server records the like.</p>
+          <div class="font-mono text-xs text-blue-400 font-bold">Still frame</div>
+          <p class="text-sm text-slate-400">A textless backdrop that starts as a tight crop around a random point and widens over five levels.</p>
         </div>
         <div class="bg-slate-950 border border-slate-850 rounded-xl p-5 space-y-2">
-          <div class="font-mono text-xs text-emerald-400 font-bold">3. Match</div>
-          <p class="text-sm text-slate-400">As soon as both people have liked the same movie, the server broadcasts <code class="text-emerald-300">match_found</code> and both screens celebrate at once.</p>
+          <div class="font-mono text-xs text-emerald-400 font-bold">Redacted plot</div>
+          <p class="text-sm text-slate-400">The synopsis with title words and cast, character and director names blanked out. Plots that would be mostly blanks are skipped.</p>
         </div>
       </div>
-    </div>
-
-    {/* Section 2: Recommendations */}
-    <div class="space-y-4">
-      <h2 class="text-2xl font-display font-extrabold text-white flex items-center gap-2">
-        <span class="text-purple-500 text-xl font-mono">02/</span> How It Picks the Next Movie
-      </h2>
       <p>
-        The recommender lives in <code class="text-purple-300">server/ml/twoTowerEngine.js</code> and runs in memory on the server, with no external ML service.
+        The obvious way to cheat is to open the network tab and look at the image URL. So images are rendered on the server and served from an opaque per-round URL. The server refuses each level until it unlocks and only sends the clean image after the reveal. The browser never talks to TMDB directly and never holds an API key.
       </p>
-      <ul class="space-y-3.5">
-        <li class="flex items-start gap-3"><span class="text-purple-500 mt-1">✓</span><div><strong class="text-white">Movie features.</strong> Each TMDB movie becomes a vector: 18 genre flags, its rating, vote count and popularity scaled to 0–1, and a one-hot release decade.</div></li>
-        <li class="flex items-start gap-3"><span class="text-purple-500 mt-1">✓</span><div><strong class="text-white">The room's taste.</strong> Each room keeps one taste vector in memory. Every swipe from either person nudges it toward the movie (likes) or away from it (passes), so the deck shifts toward what the two of you are into together.</div></li>
-        <li class="flex items-start gap-3"><span class="text-purple-500 mt-1">✓</span><div><strong class="text-white">Ranking.</strong> Candidates are sorted by how closely they match your vector (cosine similarity), so liking a few 90s thrillers pushes more of them up the deck.</div></li>
-      </ul>
-    </div>
-
-    {/* Section 3: Honest limits */}
-    <div class="space-y-4">
-      <h2 class="text-2xl font-display font-extrabold text-white flex items-center gap-2">
-        <span class="text-purple-500 text-xl font-mono">03/</span> What I'd Fix Next
-      </h2>
       <p>
-        The code is set up as a two-tower model, but it isn't one yet, and I'd rather say so here:
+        Guess checking is forgiving about case, punctuation, accents, a leading "The" and small typos, but short titles have to be exact, and numbers always have to match, so "Toy Story" doesn't count for "Toy Story 2".
       </p>
-      <ul class="space-y-3.5">
-        <li class="flex items-start gap-3"><span class="text-purple-500 mt-1">→</span><div><strong class="text-white">The scoring network isn't trained.</strong> The 64 → 32 → 16 → 1 layer on top uses fixed weights, so the ranking really comes from the cosine similarity. The next step is logging swipes and training it on them. An ONNX Runtime loader is already in the code, but nothing uses it yet.</div></li>
-        <li class="flex items-start gap-3"><span class="text-purple-500 mt-1">→</span><div><strong class="text-white">Placeholder features.</strong> 36 of the 64 dimensions are filled from a hash of the movie ID as a stand-in for real content features. They add noise to the similarity. Replacing them with plot or keyword embeddings would help most.</div></li>
-        <li class="flex items-start gap-3"><span class="text-purple-500 mt-1">→</span><div><strong class="text-white">Tell the two people apart.</strong> One shared vector can't see when you disagree: if one person loves horror and the other passes on it, the two cancel out. Keeping a vector per person and ranking toward the overlap should get to a match faster.</div></li>
-      </ul>
     </div>
 
-    {/* Section 4: Stack */}
+    {/* Section 4: Status */}
     <div class="space-y-4">
       <h2 class="text-2xl font-display font-extrabold text-white flex items-center gap-2">
-        <span class="text-purple-500 text-xl font-mono">04/</span> How It's Built
+        <span class="text-purple-500 text-xl font-mono">04/</span> Where It Stands
       </h2>
       <ul class="space-y-3.5">
-        <li class="flex items-start gap-3"><span class="text-purple-500 mt-1">✓</span><div><strong class="text-white">Front end.</strong> React 19, Vite and Tailwind v4. The cards use Framer Motion, so a swipe commits based on how far and how fast you drag.</div></li>
-        <li class="flex items-start gap-3"><span class="text-purple-500 mt-1">✓</span><div><strong class="text-white">Back end.</strong> Node/Express with SQLite (<code class="text-purple-300">better-sqlite3</code>), JWT login with optional OIDC, rate limiting, and a cached proxy to the TMDB API.</div></li>
-        <li class="flex items-start gap-3"><span class="text-purple-500 mt-1">✓</span><div><strong class="text-white">Deployment.</strong> One Docker image runs Nginx and Node under supervisord. Nginx serves the app and forwards API and WebSocket traffic, and <code class="text-purple-300">render.yaml</code> sets it up on Render.</div></li>
+        <li class="flex items-start gap-3"><span class="text-purple-500 mt-1">✓</span><div><strong class="text-white">Done:</strong> the game is playable end to end in the browser, solo or with friends, using real TMDB clues from a pool of about 150 well-known films.</div></li>
+        <li class="flex items-start gap-3"><span class="text-purple-500 mt-1">✓</span><div><strong class="text-white">Tested:</strong> 115 tests across 12 files, including integration tests that play full rounds over real sockets, run in CI on every push.</div></li>
+        <li class="flex items-start gap-3"><span class="text-purple-500 mt-1">→</span><div><strong class="text-white">Next:</strong> a one-tap solo mode so a visitor can play instantly with no second person, then a public deployment.</div></li>
       </ul>
+      <p class="text-sm text-slate-400">
+        Stack: React 19, Vite and Tailwind v4 on the front end; Node, Express and Socket.IO on the server; one Docker image with nginx for deployment.
+      </p>
     </div>
 
   </div>

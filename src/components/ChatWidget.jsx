@@ -47,8 +47,8 @@ const PORTFOLIO_DATA = {
     response: "WhispNotes is a native macOS note app with on-device Whisper transcription, a local Gemma 3 assistant and a knowledge graph view. It ships as a DMG through GitHub Releases.\n\nDetails: [WhispNotes case study](/Portfolio/projects/whisp-notes)"
   },
   movies: {
-    patterns: ['movie', 'match', 'recommend', 'two-tower', 'socket'],
-    response: "Movie Match lets two people swipe on movies together in real time over Socket.IO, with a content-based recommender that updates on every swipe from either person.\n\nDetails: [Movie Match case study](/Portfolio/projects/movie-matcher)"
+    patterns: ['movie', 'match', 'game', 'guess', 'multiplayer', 'socket'],
+    response: "Movie Match is a live multiplayer movie guessing game, still in progress. Players race to name the movie from a pixelated poster, a still frame or a plot with the names blanked out. The server runs every room and timer and never sends the answer before the reveal, so clients can't cheat. It has 115 tests, including full rounds over real sockets.\n\nDetails: [Movie Match case study](/Portfolio/projects/movie-matcher)"
   },
   rag: {
     patterns: ['rag', 'literature', 'papers', 'chromadb', 'tauri', 'flashcard', 'bm25'],
@@ -64,7 +64,7 @@ const PORTFOLIO_DATA = {
   },
   projects: {
     patterns: ['projects', 'portfolio', 'work', 'what did you make', 'applications', 'showcase'],
-    response: "Featured projects:\n\n1. Raymarcher: CUDA/WebGPU black-hole ray tracer\n2. predictive-audit: forecasting results vs trivial baselines\n3. F1 Winner Oracle: calibrated race odds, scored in public\n4. Spatial pipeline: wildlife & nature photo hotspot engine\n5. WhispNotes: native macOS AI note app\n6. Movie Match: real-time paired recommendations\n\nAsk about any of them for details."
+    response: "Featured projects:\n\n1. Raymarcher: CUDA/WebGPU black-hole ray tracer\n2. predictive-audit: forecasting results vs trivial baselines\n3. F1 Winner Oracle: calibrated race odds, scored in public\n4. Spatial pipeline: wildlife & nature photo hotspot engine\n5. WhispNotes: native macOS AI note app\n6. Movie Match: live multiplayer movie guessing game\n\nAsk about any of them for details."
   }
 };
 
