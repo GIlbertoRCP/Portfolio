@@ -1,7 +1,7 @@
 ---
 layout: '../../layouts/Layout.astro'
 title: 'Humanoid Locomotion over Uneven Terrain'
-description: 'A 3D humanoid trained with PPO in MuJoCo to walk over uneven terrain, the reward-shaping failures along the way, and the knee-slide it refused to unlearn.'
+description: 'A 3D MuJoCo humanoid trained with PPO to cross bumps and a ramp. Includes what an honest re-evaluation found: the demo had a speed assist, and a later fine-tune crosses without it.'
 ---
 
 <div class="max-w-4xl mx-auto py-12 px-6">
@@ -10,53 +10,81 @@ description: 'A 3D humanoid trained with PPO in MuJoCo to walk over uneven terra
   <header class="mb-12 border-b border-slate-900 pb-8">
     <div class="flex flex-wrap gap-2 mb-4">
       <span class="px-2.5 py-1 bg-emerald-950/80 border border-emerald-500/20 rounded-full text-xs font-semibold text-emerald-400">Reinforcement learning</span>
-      <span class="px-2.5 py-1 bg-slate-900 border border-slate-850 rounded-full text-xs font-semibold text-slate-400 font-mono">MuJoCo · PPO · Python</span>
+      <span class="px-2.5 py-1 bg-slate-900 border border-slate-850 rounded-full text-xs font-semibold text-slate-400 font-mono">MuJoCo · PPO · Stable-Baselines3</span>
     </div>
     <h1 class="text-4xl sm:text-5xl font-display font-extrabold text-white mb-4 leading-tight">
-      Teaching a Humanoid to Walk over Uneven Ground
+      Teaching a Humanoid to Cross an Obstacle Course
     </h1>
     <p class="text-lg text-slate-400 leading-relaxed font-sans max-w-3xl">
-      A solo project: I trained a 3D humanoid in MuJoCo with PPO for 160 million steps to walk over obstacles and down a steep ramp. Most of the work was reward shaping: every penalty I added to fix one bad behavior tended to create a new one.
+      A solo project: I trained a 3D humanoid in MuJoCo with PPO to get over two bumps, up an 8° ramp and onto a landing pad, seeing the ground through five rangefinder rays. Most of the work was reward shaping: every penalty I added to fix one bad behavior tended to create a new one.
     </p>
-    <p class="text-sm text-slate-500 mt-4">
-      The training code isn't public yet. The video is a recording of the trained policy.
-    </p>
+    <div class="flex flex-wrap gap-4 mt-6">
+      <a href="https://github.com/GIlbertoRCP/Humanoid-locomotion" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-emerald-400 hover:underline font-mono">GitHub / Humanoid-locomotion ↗</a>
+    </div>
   </header>
 
-  {/* Video */}
-  <section class="mb-16">
-    <video
-      src="/Portfolio/motor-control-locomotion.mp4"
-      class="w-full rounded-xl border border-slate-850"
-      controls
-      autoplay
-      muted
-      loop
-      playsinline
-    >
-      Your browser does not support the video tag.
-    </video>
-  </section>
+  {/* Demo */}
+  <figure class="mb-16 space-y-2">
+    <img src="/Portfolio/assets/locomotion-v33.gif" alt="The v33 policy climbing the ramp in a low lunge and throwing itself onto the landing pad" width="480" height="270" class="w-full max-w-2xl mx-auto rounded-xl border border-slate-850" />
+    <figcaption class="text-xs text-slate-500 text-center">The v33 policy. No forces are applied to the robot; every movement comes from the policy.</figcaption>
+  </figure>
 
   {/* Content Grid */}
   <div class="space-y-16 text-[15px] text-slate-300 leading-relaxed">
 
-    {/* Section 1: Setup */}
+    {/* Section 1: Results */}
     <div class="space-y-4">
       <h2 class="text-2xl font-display font-extrabold text-white flex items-center gap-2">
-        <span class="text-emerald-400 text-xl font-mono">01/</span> The Setup
+        <span class="text-emerald-400 text-xl font-mono">01/</span> How Far It Gets
       </h2>
+      <p>Measured over 50-episode runs, with nothing helping the robot along:</p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border border-slate-850">
+          <thead class="bg-slate-950 text-slate-400 text-xs uppercase tracking-wider">
+            <tr><th class="text-left p-3">Policy</th><th class="text-left p-3">Gets past both bumps</th><th class="text-left p-3">Reaches the landing pad</th></tr>
+          </thead>
+          <tbody class="divide-y divide-slate-850">
+            <tr><td class="p-3">v30: end of the main training run (~160M steps)</td><td class="p-3">100%</td><td class="p-3 text-red-400 font-semibold">0%</td></tr>
+            <tr><td class="p-3">v33: v30 plus a 5M-step ramp fine-tune</td><td class="p-3">98–100%</td><td class="p-3 text-emerald-400 font-semibold">62–72%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        v30 falls about two-thirds of the way up the ramp. v33 climbs it in a low lunge and throws itself off the top onto the pad. It crosses the course, but it doesn't stay upright afterwards, so it isn't walking calmly onto the pad either.
+      </p>
+    </div>
+
+    {/* Section 2: The honest re-check */}
+    <div class="space-y-4">
+      <h2 class="text-2xl font-display font-extrabold text-white flex items-center gap-2">
+        <span class="text-emerald-400 text-xl font-mono">02/</span> What I Found When I Re-Checked It
+      </h2>
+      <p>
+        When I cleaned the project up for GitHub, I re-ran everything with a script that just measures how far the robot gets. Three things in my original version didn't hold up:
+      </p>
       <ul class="space-y-3.5">
-        <li class="flex items-start gap-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">A lighter body.</strong> MuJoCo's default humanoid is bulky, so I thinned its limbs and made its legs less dense. That let it move its legs faster and fall forward in a more controlled way, which is most of what walking is.</div></li>
-        <li class="flex items-start gap-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Eyes on the ground ahead.</strong> Without sensing, a policy can just memorize one track. I attached five rangefinder rays to the torso that fan out vertically to scan the path ahead, and wrote an observation wrapper (<code class="text-emerald-300">VisionObservationWrapper</code>) adds their distances to what the policy sees, so it has to react to the terrain.</div></li>
-        <li class="flex items-start gap-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Slow, steady PPO.</strong> A small learning rate (5e-5) and large batches (10,240 steps) kept training stable. I ran training in 10–15M-step chunks so I could check each stage and adjust the reward before continuing.</div></li>
+        <li class="flex items-start gap-3"><span class="text-emerald-400 mt-1">→</span><div><strong class="text-white">The demo video had a push.</strong> My presentation playback script set the robot's forward speed to at least 1.8 m/s on the ramp. With that push, v30 reached the landing pad in 97% of runs. Without it, 3%. Training never had the push, so the video showed something the policy hadn't learned. The repo leaves it out, and v33, which actually crosses on its own, is the one shown above.</div></li>
+        <li class="flex items-start gap-3"><span class="text-emerald-400 mt-1">→</span><div><strong class="text-white">The "lighter legs" change never happened.</strong> I had a script to thin the shins and lighten the feet, but its text replacements didn't match the humanoid XML, so it silently did nothing. Both policies use MuJoCo's standard body.</div></li>
+        <li class="flex items-start gap-3"><span class="text-emerald-400 mt-1">→</span><div><strong class="text-white">Part of the reward looked at the wrong body parts.</strong> The v30 reward read the "feet" by index, and those indices are actually the torso and waist. So one foot bonus always fired and another never did. The repo keeps it as it was so the published model can be reproduced, and documents it.</div></li>
       </ul>
     </div>
 
-    {/* Section 2: Failure modes */}
+    {/* Section 3: Setup */}
     <div class="space-y-4">
       <h2 class="text-2xl font-display font-extrabold text-white flex items-center gap-2">
-        <span class="text-emerald-400 text-xl font-mono">02/</span> Things It Learned That I Didn't Want
+        <span class="text-emerald-400 text-xl font-mono">03/</span> The Setup
+      </h2>
+      <ul class="space-y-3.5">
+        <li class="flex items-start gap-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Eyes on the ground ahead.</strong> Without sensing, a policy can just memorize one track. Five rangefinder rays on the torso fan out from straight down to straight ahead, and their distances are added to what the policy sees, along with the last four observations.</div></li>
+        <li class="flex items-start gap-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Training in chunks.</strong> Instead of one long run, I trained in 10–15M-step chunks, each resuming from the last with an adjusted reward. That let me check each stage and fix the reward without starting over. Torso mass and floor friction were randomized every episode.</div></li>
+        <li class="flex items-start gap-3"><span class="text-emerald-400 mt-1">✓</span><div><strong class="text-white">Slow, steady PPO.</strong> A small learning rate (5e-5) and large batches (10,240 steps) over 10 parallel environments kept training stable.</div></li>
+      </ul>
+    </div>
+
+    {/* Section 4: Failure modes */}
+    <div class="space-y-4">
+      <h2 class="text-2xl font-display font-extrabold text-white flex items-center gap-2">
+        <span class="text-emerald-400 text-xl font-mono">04/</span> Things It Learned That I Didn't Want
       </h2>
       <p>
         Early on, each reward change fixed one problem and exposed another:
@@ -72,31 +100,18 @@ description: 'A 3D humanoid trained with PPO in MuJoCo to walk over uneven terra
         </div>
         <div class="bg-slate-950 border border-slate-850 rounded-xl p-5 space-y-2">
           <h3 class="text-sm font-bold text-white">Diving to quit</h3>
-          <p class="text-sm text-slate-400">When I set a big penalty for falling, it learned to dive into the ground right away, ending the episode before more penalties piled up.</p>
+          <p class="text-sm text-slate-400">It learned to dive into the ground to end the episode early. Raising the height that counts as "still standing" made diving count as a fall.</p>
         </div>
       </div>
     </div>
 
-    {/* Section 3: Penguin slide */}
+    {/* Section 5: Limits */}
     <div class="space-y-4">
       <h2 class="text-2xl font-display font-extrabold text-white flex items-center gap-2">
-        <span class="text-emerald-400 text-xl font-mono">03/</span> The Penguin Slide
+        <span class="text-emerald-400 text-xl font-mono">05/</span> What It Can't Do Yet
       </h2>
       <p>
-        Later in training it found its own way down the steepest ramp: instead of stepping down, it drops to its knees and slides. That's a local optimum. It gets the reward, just not the way I intended.
-      </p>
-      <p>
-        I tried penalizing the slide, and it didn't work. Performance dropped sharply, because the policy couldn't unlearn the slide without also forgetting how to walk. It stayed in.
-      </p>
-    </div>
-
-    {/* Section 4: Limits */}
-    <div class="space-y-4">
-      <h2 class="text-2xl font-display font-extrabold text-white flex items-center gap-2">
-        <span class="text-emerald-400 text-xl font-mono">04/</span> What It Can't Do Yet
-      </h2>
-      <p>
-        It can't get back up. After the slide, or any fall, the episode is effectively over. The fix I'd try is a hierarchical setup: a separate lower-level policy that only learns to stand up, which the walking policy hands control to after a fall.
+        It can't get back up. Every episode ends at the first fall, including right after v33 lands. The fix I'd try is a hierarchical setup: a separate lower-level policy that only learns to stand up, which the walking policy hands control to after a fall.
       </p>
     </div>
 

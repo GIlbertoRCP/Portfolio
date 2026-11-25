@@ -1,27 +1,27 @@
 ---
 layout: '../../layouts/Layout.astro'
 title: 'predictive-audit — Does Your Forecasting Model Beat Persistence?'
-description: 'A tool that checks time-series forecasting results against trivial baselines and common evaluation mistakes, applied to five published results.'
+description: 'A tool that checks time-series forecasting results against trivial baselines and common evaluation mistakes. Run on six results, five fail, including my own team project.'
 ---
 
 <div class="max-w-4xl mx-auto py-12 px-6">
-  
+
   {/* Project Header */}
-  <header class="mb-12 border-b border-slate-900 pb-8 relative">
-    <div class="absolute top-0 right-0 w-32 h-32 bg-amber-500/5 blur-3xl pointer-events-none rounded-full"></div>
+  <header class="mb-12 border-b border-slate-900 pb-8">
     <div class="flex flex-wrap gap-2 mb-4">
-      <span class="px-2.5 py-1 bg-amber-950/80 border border-amber-500/20 rounded-full text-xs font-semibold text-amber-400">ML Evaluation</span>
-      <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-full text-xs font-semibold text-slate-400 font-mono">Python · CLI + library</span>
+      <span class="px-2.5 py-1 bg-amber-950/80 border border-amber-500/20 rounded-full text-xs font-semibold text-amber-400">ML evaluation</span>
+      <span class="px-2.5 py-1 bg-slate-900 border border-slate-850 rounded-full text-xs font-semibold text-slate-400 font-mono">Python · CLI · library · GitHub Action</span>
     </div>
     <h1 class="text-4xl sm:text-5xl font-display font-extrabold text-white mb-4 leading-tight">
       Did the Model Beat Yesterday?
     </h1>
     <p class="text-lg text-slate-400 leading-relaxed font-sans max-w-3xl">
-      <strong>predictive-audit</strong> checks a time-series forecasting result against the baselines it has to beat before it means anything, and against the evaluation mistakes that make it look better than it is. I ran it on five public results. Four don't clearly beat trivial baselines, including my own team's.
+      <strong>predictive-audit</strong> checks a time-series forecast against the baselines it has to beat before it means anything, and against the evaluation mistakes that make a model look better than it is. I ran it on six results, from my own team project to an IEEE paper and a Microsoft Azure trace. Five of the six don't hold up.
     </p>
     <div class="flex flex-wrap gap-4 mt-6">
-      <a href="https://github.com/GIlbertoRCP/predictive_audit" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-amber-400 hover:underline font-mono">GitHub / predictive_audit ↗</a>
+      <a href="https://gilbertorcp.github.io/predictive_audit/" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-amber-400 hover:underline font-mono">Interactive explorer ↗</a>
       <a href="https://github.com/GIlbertoRCP/predictive_audit/blob/main/docs/WRITEUP.md" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-amber-400 hover:underline font-mono">Full write-up ↗</a>
+      <a href="https://github.com/GIlbertoRCP/predictive_audit" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-amber-400 hover:underline font-mono">GitHub / predictive_audit ↗</a>
     </div>
   </header>
 
@@ -41,49 +41,64 @@ description: 'A tool that checks time-series forecasting results against trivial
       </p>
     </div>
 
-    {/* Section 2: Checks */}
+    {/* Section 2: Case studies */}
     <div class="space-y-4">
       <h2 class="text-2xl font-display font-extrabold text-white flex items-center gap-2">
-        <span class="text-amber-500 text-xl font-mono">02/</span> What It Checks
-      </h2>
-      <ul class="space-y-3.5 mt-4">
-        <li class="flex items-start gap-3"><span class="text-amber-500 mt-1">✓</span><div><strong class="text-white">Trivial baselines:</strong> the model is compared with persistence, moving average, seasonal-naive and majority/mean on the same rows. The confidence interval comes from a moving-block bootstrap, because an i.i.d. bootstrap is far too optimistic on autocorrelated data.</div></li>
-        <li class="flex items-start gap-3"><span class="text-amber-500 mt-1">✓</span><div><strong class="text-white">Reported score:</strong> flags a published number that a trivial baseline already reaches.</div></li>
-        <li class="flex items-start gap-3"><span class="text-amber-500 mt-1">✓</span><div><strong class="text-white">Label memory:</strong> flags targets so autocorrelated that any model posts a high score.</div></li>
-        <li class="flex items-start gap-3"><span class="text-amber-500 mt-1">✓</span><div><strong class="text-white">Temporal split:</strong> flags shuffled splits where test rows sit between training rows in time.</div></li>
-        <li class="flex items-start gap-3"><span class="text-amber-500 mt-1">✓</span><div><strong class="text-white">Feature leakage:</strong> flags feature columns that are near-copies of future target values.</div></li>
-      </ul>
-      <p>It runs as a CLI or a Python library, and <code>{'--fail-on'}</code> sets the exit code, so an audit can gate CI.</p>
-    </div>
-
-    {/* Section 3: Case studies */}
-    <div class="space-y-4">
-      <h2 class="text-2xl font-display font-extrabold text-white flex items-center gap-2">
-        <span class="text-amber-500 text-xl font-mono">03/</span> Five Case Studies
+        <span class="text-amber-500 text-xl font-mono">02/</span> Six Case Studies
       </h2>
       <div class="overflow-x-auto">
-        <table class="w-full text-sm border border-slate-900">
+        <table class="w-full text-sm border border-slate-850">
           <thead class="bg-slate-950 text-slate-400 text-xs uppercase tracking-wider">
             <tr><th class="text-left p-3">Result audited</th><th class="text-left p-3">Verdict</th><th class="text-left p-3">Finding</th></tr>
           </thead>
-          <tbody class="divide-y divide-slate-900 align-top">
-            <tr><td class="p-3">My team's congestion forecaster</td><td class="p-3 text-red-400 font-semibold">FAIL</td><td class="p-3">With a chronological split it loses to a 3-step moving average (F1 0.984 vs 0.987, interval excludes 0).</td></tr>
-            <tr><td class="p-3">xiaochus/TrafficFlowPrediction (681★, PeMS)</td><td class="p-3 text-emerald-400 font-semibold">Holds up</td><td class="p-3">Beats every baseline by 8–10% MAE with its own published weights, though the headline R² is mostly autocorrelation (persistence alone: 0.92).</td></tr>
-            <tr><td class="p-3">Traffic-Matrix-Prediction (ISCC 2019)</td><td class="p-3 text-red-400 font-semibold">FAIL</td><td class="p-3">Retrained all 785 per-pair LSTMs: 11–21% worse than persistence on Abilene, GÉANT and CERNET. A linear AR(10) beats it everywhere.</td></tr>
-            <tr><td class="p-3">SDN-TMprediction (IEEE ICC 2021)</td><td class="p-3 text-red-400 font-semibold">FAIL</td><td class="p-3">The testbed replays packet captures, so traffic loops. "The value one replay loop ago" beats the RNNs on 9 of 13 flows.</td></tr>
-            <tr><td class="p-3">Annongkhanh/Traffic-matrix-prediction</td><td class="p-3 text-red-400 font-semibold">FAIL</td><td class="p-3">The reported error is higher than persistence's on both datasets.</td></tr>
+          <tbody class="divide-y divide-slate-850 align-top">
+            <tr><td class="p-3">My team's congestion forecaster</td><td class="p-3 text-red-400 font-semibold">FAIL</td><td class="p-3">With a chronological split it loses to a 3-step moving average (F1 0.984 vs 0.987).</td></tr>
+            <tr><td class="p-3">xiaochus/TrafficFlowPrediction (681★, PeMS)</td><td class="p-3 text-emerald-400 font-semibold">Holds up</td><td class="p-3">Run with its own published weights, it beats every baseline by 8–10% MAE. Its headline R² is mostly autocorrelation, though: persistence alone gets 0.92.</td></tr>
+            <tr><td class="p-3">Traffic-Matrix-Prediction (ISCC 2019)</td><td class="p-3 text-red-400 font-semibold">FAIL</td><td class="p-3">I retrained all 785 per-pair LSTMs: 11–21% worse than persistence on Abilene, GÉANT and CERNET. A linear AR(10) beats them everywhere.</td></tr>
+            <tr><td class="p-3">SDN-TMprediction (IEEE ICC 2021)</td><td class="p-3 text-red-400 font-semibold">FAIL</td><td class="p-3">The testbed replays packet captures on a loop. "The value one loop ago" beats the RNNs on 9 of 13 flows.</td></tr>
+            <tr><td class="p-3">Annongkhanh/Traffic-matrix-prediction</td><td class="p-3 text-red-400 font-semibold">FAIL</td><td class="p-3">The reported error is higher than persistence's on both datasets (about 2.5× on GÉANT).</td></tr>
+            <tr><td class="p-3">Azure VM CPU forecasting (Microsoft cloud trace)</td><td class="p-3 text-red-400 font-semibold">FAIL</td><td class="p-3">Persistence alone gets 1.11% MAPE, matching the LSTM, GRU and IndRNN results, and a simple AR(5) beats all three on raw error. Along the way I found two metric bugs in the original code, one of which under-reported error about 130×.</td></tr>
           </tbody>
         </table>
       </div>
       <p>
-        An audit that fails everything would be worthless, so case 02 matters: the tool says so when a result genuinely holds up. Third-party data and weights are pinned and checked by SHA-256, and every case reruns from its own script.
+        An audit that fails everything would be worthless, so case 02 matters: the tool says so when a result genuinely holds up. Third-party data and weights are pinned and checked by SHA-256, and every case reruns from its own script. The <a href="https://gilbertorcp.github.io/predictive_audit/" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline">explorer</a> lets you click through each one.
       </p>
     </div>
 
-    {/* Section 4: Takeaways */}
+    {/* Section 3: Checks */}
     <div class="space-y-4">
       <h2 class="text-2xl font-display font-extrabold text-white flex items-center gap-2">
-        <span class="text-amber-500 text-xl font-mono">04/</span> What I'd Ask of Any Forecasting Result
+        <span class="text-amber-500 text-xl font-mono">03/</span> What It Checks
+      </h2>
+      <ul class="space-y-3.5">
+        <li class="flex items-start gap-3"><span class="text-amber-500 mt-1">✓</span><div><strong class="text-white">Simple baselines.</strong> The model is compared on the exact same rows with persistence, a moving average, EWMA, seasonal-naive (it can find the season itself with an FFT), a linear AR model and the plain mean. Every baseline only uses data the model could have seen at the time.</div></li>
+        <li class="flex items-start gap-3"><span class="text-amber-500 mt-1">✓</span><div><strong class="text-white">Whether the win is real.</strong> Confidence intervals come from a block bootstrap that picks its own block length (Politis–White), plus a Diebold–Mariano test. With many series at once, p-values are corrected for multiple testing.</div></li>
+        <li class="flex items-start gap-3"><span class="text-amber-500 mt-1">✓</span><div><strong class="text-white">Evaluation mistakes.</strong> Shuffled or interleaved splits, test sets that start too close to training data for the forecast horizon, features that are near-copies of the future target, and scalers fit on train and test together.</div></li>
+        <li class="flex items-start gap-3"><span class="text-amber-500 mt-1">✓</span><div><strong class="text-white">Fits into CI.</strong> It runs as a CLI, a Python library or a GitHub Action, and the exit code can fail a pull request when a model stops beating its baselines.</div></li>
+      </ul>
+    </div>
+
+    {/* Section 4: Testing the tool */}
+    <div class="space-y-4">
+      <h2 class="text-2xl font-display font-extrabold text-white flex items-center gap-2">
+        <span class="text-amber-500 text-xl font-mono">04/</span> Checking the Checker
+      </h2>
+      <p>
+        A tool that calls other people's results wrong had better be right itself, so I tested it on simulated data where the true answer is known: a "model" exactly as good as persistence, with errors that are correlated over time like real forecasts.
+      </p>
+      <ul class="space-y-3.5">
+        <li class="flex items-start gap-3"><span class="text-amber-500 mt-1">✓</span><div><strong class="text-white">The usual bootstrap is badly fooled.</strong> A standard (i.i.d.) bootstrap declared a significant win <strong>47–77% of the time</strong> at typical autocorrelation levels, when the right rate is 5%.</div></li>
+        <li class="flex items-start gap-3"><span class="text-amber-500 mt-1">✓</span><div><strong class="text-white">The block bootstrap mostly fixes it.</strong> With automatic block length, false positives drop 5–6×, to 8–14%. It's still above 5% on very sticky series, and the README says so.</div></li>
+        <li class="flex items-start gap-3"><span class="text-amber-500 mt-1">✓</span><div><strong class="text-white">Fast enough to run on every PR.</strong> Rewriting the bootstrap with prefix sums made a 10k-row F1 audit go from 2.7 s to 27 ms (100× faster), with results identical to the slow version to within 1e-10. A 500k-row audit takes under 0.3 s.</div></li>
+      </ul>
+      <p class="text-sm text-slate-400">52 tests (including property-based and statistical tests), 93.7% coverage, strict type checking, CI on Python 3.10–3.13.</p>
+    </div>
+
+    {/* Section 5: Takeaways */}
+    <div class="space-y-4">
+      <h2 class="text-2xl font-display font-extrabold text-white flex items-center gap-2">
+        <span class="text-amber-500 text-xl font-mono">05/</span> What I'd Ask of Any Forecasting Result
       </h2>
       <ol class="list-decimal pl-6 space-y-2">
         <li>Report persistence and a seasonal-naive baseline on the same rows.</li>
@@ -98,7 +113,7 @@ description: 'A tool that checks time-series forecasting results against trivial
 
   {/* Page Navigation */}
   <div class="mt-20 border-t border-slate-900 pt-8 flex justify-between items-center text-xs text-slate-500">
-    <a href="/Portfolio/" class="hover:text-blue-400 hover:underline transition">&larr; Back to Home</a>
+    <a href="/Portfolio/" class="hover:text-amber-400 hover:underline transition">&larr; Back to Home</a>
     <span>predictive-audit</span>
   </div>
 

@@ -28,7 +28,7 @@ const PORTFOLIO_DATA = {
   },
   audit: {
     patterns: ['audit', 'baseline', 'persistence', 'leakage', 'forecast'],
-    response: "predictive-audit checks forecasting results against trivial baselines (persistence, moving average, seasonal-naive) and common evaluation leaks. Gilberto built it after finding his own team's F1 ≈ 0.99 congestion model was matched by \"next step = this step\". Of 5 published results audited, 4 don't clearly beat trivial baselines.\n\nDetails: [predictive-audit case study](/Portfolio/projects/predictive-audit)"
+    response: "predictive-audit checks forecasting results against trivial baselines (persistence, moving average, seasonal-naive) and common evaluation leaks. Gilberto built it after finding his own team's F1 ≈ 0.99 congestion model was matched by \"next step = this step\". He ran it on 6 results, including an IEEE paper and a Microsoft Azure trace, and 5 don't hold up. It also has an interactive explorer: [gilbertorcp.github.io/predictive_audit](https://gilbertorcp.github.io/predictive_audit/).\n\nDetails: [predictive-audit case study](/Portfolio/projects/predictive-audit)"
   },
   sdn: {
     patterns: ['sdn', 'telemetry', 'kafka', 'self-healing', 'mininet', 'congestion', 'lstm', 'dqn', 'networking'],
@@ -56,7 +56,7 @@ const PORTFOLIO_DATA = {
   },
   locomotion: {
     patterns: ['locomotion', 'mujoco', 'ppo', 'bipedal', 'humanoid', 'reinforcement learning', 'rl'],
-    response: "A PPO agent trained in MuJoCo to walk over uneven terrain, using a 5-point vertical rangefinder and iterative reward shaping. It discovered a \"penguin slide\" to get down steep slopes.\n\nDetails: [Locomotion case study](/Portfolio/projects/motor-control-locomotion)"
+    response: "A PPO humanoid trained in MuJoCo to cross bumps and a ramp, seeing the ground through 5 rangefinder rays. When Gilberto re-checked it, he found the original demo had a speed assist on the ramp; the main policy reaches the landing pad 0% of the time without it, and a fine-tuned version (v33) does in 62–72% of runs. Code: [github.com/GIlbertoRCP/Humanoid-locomotion](https://github.com/GIlbertoRCP/Humanoid-locomotion)\n\nDetails: [Locomotion case study](/Portfolio/projects/motor-control-locomotion)"
   },
   robot: {
     patterns: ['robot', 'bomb', 'embedded', 'esp32', 'esp-now', 'mecanum', 'rover', 'hardware', 'eod'],

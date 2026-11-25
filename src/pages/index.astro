@@ -30,9 +30,11 @@ const featured = [
     slug: 'predictive-audit',
     accent: 'amber',
     summary: 'Checks forecasting results against trivial baselines and evaluation leaks. I built it after finding my own team’s model failed.',
-    result: 'Ran it on 5 published results: 4 don’t clearly beat persistence or a moving average.',
+    result: 'Ran it on 6 results, including an IEEE paper and a Microsoft Azure trace: 5 don’t beat simple baselines once evaluated properly.',
     tags: ['Python', 'Time series', 'Bootstrap'],
     code: 'https://github.com/GIlbertoRCP/predictive_audit',
+    live: 'https://gilbertorcp.github.io/predictive_audit/',
+    liveLabel: 'Explorer',
   },
   {
     title: 'F1 Winner Oracle',
@@ -85,8 +87,9 @@ const more = [
     title: 'Humanoid Locomotion',
     slug: 'motor-control-locomotion',
     accent: 'emerald',
-    summary: 'PPO agent trained in MuJoCo to walk over uneven terrain using a 5-point vertical rangefinder.',
+    summary: 'PPO humanoid in MuJoCo that crosses bumps and a ramp using 5 rangefinder rays. Re-checking it showed the demo had a speed assist; a fine-tune now crosses in 62–72% of runs without it.',
     tags: ['MuJoCo', 'PPO', 'Reward shaping'],
+    code: 'https://github.com/GIlbertoRCP/Humanoid-locomotion',
   },
   {
     title: 'Wireless EOD Rover',
