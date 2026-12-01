@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from 'react';
 const PORTFOLIO_DATA = {
   greetings: {
     patterns: ['hi', 'hello', 'hey', 'greetings', 'hola', 'yo'],
-    response: "Hi! I can answer questions about Gilberto's projects: Raymarcher, predictive-audit, F1 Winner Oracle, Spatial Pipeline, WhispNotes, Humanoid Locomotion and more. Pick a quick topic below or type a question."
+    response: "Hi! I can answer questions about Gilberto's projects: Raymarcher, predictive-audit, Automata F1, Spatial Pipeline, WhispNotes, Humanoid Locomotion and more. Pick a quick topic below or type a question."
   },
   about: {
     patterns: ['who are you', 'about gilberto', 'who is gilberto', 'bio', 'background'],
@@ -36,7 +36,7 @@ const PORTFOLIO_DATA = {
   },
   f1: {
     patterns: ['f1', 'oracle', 'formula', 'race', 'fastf1', 'xgboost', 'monte carlo'],
-    response: "F1 Winner Oracle publishes calibrated race-winner odds, frozen before each race in a SHA-256 hash-chained log and scored in public. Across 180 walk-forward races its log loss is 1.24 vs 1.53 for \"pole sitter wins\", and it is 60% top-1 across 5 live scored races.\n\nDetails: [F1 Oracle case study](/Portfolio/projects/f1-oracle)"
+    response: "Automata F1 (formerly F1 Winner Oracle) is a static F1 site with a 3D wireframe car, live OpenF1 telemetry, session replays and a 50,000-run race simulator. At its core are calibrated race-winner odds, frozen before each race in a SHA-256 hash-chained log and scored in public. Across 180 walk-forward races its log loss is 1.24 vs 1.53 for \"pole sitter wins\", and it is 60% top-1 across 5 live scored races.\n\nDetails: [Automata F1 case study](/Portfolio/projects/f1-oracle)"
   },
   spatial: {
     patterns: ['spatial', 'hotspot', 'inaturalist', 'yfcc', 'moran', 'getis', 'hex', 'photo', 'wildlife'],
@@ -64,7 +64,7 @@ const PORTFOLIO_DATA = {
   },
   projects: {
     patterns: ['projects', 'portfolio', 'work', 'what did you make', 'applications', 'showcase', 'flagship', 'top'],
-    response: "Top 4 flagship projects (matching the resume):\n\n1. Raymarcher — CUDA/WebGPU black-hole compiler & ray tracer (10.4 TFLOP/s)\n2. predictive-audit — forecasting validation & CI gate (5/6 fail, 100× faster CBB)\n3. F1 Winner Oracle — calibrated race odds, frozen pre-race (1.24 vs 1.53 log loss)\n4. Spatial Pipeline — wildlife photo hotspots with Moran's I & Getis-Ord Gi*\n\nAsk about any of them for details."
+    response: "Top 4 flagship projects (matching the resume):\n\n1. Raymarcher — CUDA/WebGPU black-hole compiler & ray tracer (10.4 TFLOP/s)\n2. predictive-audit — forecasting validation & CI gate (5/6 fail, 100× faster CBB)\n3. Automata F1 — 3D telemetry site + calibrated race odds, frozen pre-race (1.24 vs 1.53 log loss)\n4. Spatial Pipeline — wildlife photo hotspots with Moran's I & Getis-Ord Gi*\n\nAsk about any of them for details."
   }
 };
 

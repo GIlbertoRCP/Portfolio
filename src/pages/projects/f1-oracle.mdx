@@ -1,23 +1,22 @@
 ---
 layout: '../../layouts/Layout.astro'
-title: 'F1 Winner Oracle — Calibrated Race Forecasts, Scored in Public'
-description: 'Calibrated Formula 1 race-winner probabilities from a conditional logit model, frozen before each race in a hash-chained log and scored in public.'
+title: 'Automata F1 — Live Telemetry and Calibrated Race Forecasts'
+description: 'A static F1 site with a 3D wireframe showcase, live OpenF1 telemetry, session replays and a 50,000-run race simulator, built around calibrated win odds that are frozen before each race and scored in public.'
 ---
 
-<div class="max-w-4xl mx-auto py-12 px-6">
-  
+<div class="max-w-5xl mx-auto py-12 px-6">
+
   {/* Project Header */}
-  <header class="mb-12 border-b border-slate-900 pb-8 relative">
-    <div class="absolute top-0 right-0 w-32 h-32 bg-purple-500/5 blur-3xl pointer-events-none rounded-full"></div>
+  <header class="mb-10 border-b border-slate-900 pb-8">
     <div class="flex flex-wrap gap-2 mb-4">
-      <span class="px-2.5 py-1 bg-purple-950/80 border border-purple-500/20 rounded-full text-xs font-semibold text-purple-400">ML Evaluation &amp; Forecasting</span>
-      <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-full text-xs font-semibold text-slate-400 font-mono">Static site · GitHub Actions</span>
+      <span class="px-2.5 py-1 bg-purple-950/80 border border-purple-500/20 rounded-full text-xs font-semibold text-purple-400">Forecasting &amp; data viz</span>
+      <span class="px-2.5 py-1 bg-slate-900 border border-slate-850 rounded-full text-xs font-semibold text-slate-400 font-mono">Python · JavaScript · WebGL · GitHub Actions</span>
     </div>
     <h1 class="text-4xl sm:text-5xl font-display font-extrabold text-white mb-4 leading-tight">
-      F1 Winner Oracle
+      Automata F1
     </h1>
     <p class="text-lg text-slate-400 leading-relaxed font-sans max-w-3xl">
-      Calibrated Formula 1 race-winner probabilities. Every forecast is frozen before the lights go out, written to a tamper-evident log, and scored in public, misses included.
+      A Formula 1 site with two halves. One is a telemetry workbench: a 3D wireframe car, live timing from OpenF1, session replays and a race simulator. The other is the part it started as (the F1 Winner Oracle): calibrated win odds for every driver, frozen before the lights go out, written to a tamper-evident log and scored in public, misses included.
     </p>
     <div class="flex flex-wrap gap-4 mt-6">
       <a href="https://gilbertorcp.github.io/F1-Prediction/" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-purple-400 hover:underline font-mono">Live site ↗</a>
@@ -25,12 +24,24 @@ description: 'Calibrated Formula 1 race-winner probabilities from a conditional 
       <a href="https://github.com/GIlbertoRCP/F1-Prediction/blob/main/MODEL_CARD.md" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-purple-400 hover:underline font-mono">Model card ↗</a>
     </div>
     <p class="text-sm text-slate-500 mt-4">
-      Started as a fork of a classmate's project (Diego Hurtado, 6 commits). The model, evaluation, live site and tests described here are my work since the fork.
+      Started as a fork of a classmate's project (Diego Hurtado, 6 commits). The model, evaluation, site and tests described here are my work since the fork.
     </p>
   </header>
 
-  {/* Technical Specifications Table */}
-  <section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12 bg-slate-900/30 border border-slate-900 rounded-2xl p-6 shadow-md shadow-black/10">
+  {/* Hero: 3D showcase */}
+  <figure class="mb-12 space-y-2">
+    <img
+      src="/Portfolio/assets/f1-oracle/showcase-3d.webp"
+      alt="Automata F1's 3D showcase: a yellow and grey WebGL wireframe of an F1 car with telemetry hotspots and the station rail along the bottom"
+      width="1600"
+      height="1000"
+      class="w-full h-auto rounded-xl border border-slate-850"
+    />
+    <figcaption class="text-xs text-slate-500">00 · Showcase: a WebGL wireframe car you can orbit, with clickable hotspots (halo, front wing, tyres) that lead into each part of the site. It falls back to a 2D stage when WebGL isn't available.</figcaption>
+  </figure>
+
+  {/* Spec strip */}
+  <section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16 bg-slate-900/30 border border-slate-850 rounded-2xl p-6">
     <div class="space-y-1">
       <span class="text-[10px] text-slate-500 font-bold uppercase tracking-wider block">Model</span>
       <p class="text-sm font-semibold text-white">Conditional logit (plain Python)</p>
@@ -45,65 +56,91 @@ description: 'Calibrated Formula 1 race-winner probabilities from a conditional 
     </div>
     <div class="space-y-1">
       <span class="text-[10px] text-slate-500 font-bold uppercase tracking-wider block">Tests</span>
-      <p class="text-sm font-semibold text-white">126 (80 Python, 46 JS)</p>
+      <p class="text-sm font-semibold text-white">126 + headless Chrome smoke test</p>
     </div>
   </section>
 
-  {/* Visual Proof: Calibration Reliability Curve + Log Loss Comparison */}
-  <figure class="mb-16 space-y-2">
-    <img
-      src="/Portfolio/assets/f1-oracle/calibration-audit.svg"
-      alt="F1 Winner Oracle win-probability calibration curve across 3,642 driver-races and walk-forward log-loss comparison with 95% bootstrap confidence intervals"
-      width="880"
-      height="370"
-      class="w-full h-auto rounded-xl border border-slate-850 bg-[#0d1017]"
-    />
-    <figcaption class="text-xs text-slate-500">
-      Left: Predicted win probability vs. observed win rate across 3,642 driver-races from <code class="text-purple-300">site/data/track_record.json</code>. Right: Walk-forward log loss with 95% bootstrap confidence intervals against uniform, form-only, and pole-sitter baselines.
-    </figcaption>
-  </figure>
-
-  {/* Content Grid */}
+  {/* Content */}
   <div class="space-y-16 text-[15px] text-slate-300 leading-relaxed">
-    
-    {/* Section 1: The question */}
-    <div class="space-y-4">
+
+    {/* Section 1: Tour */}
+    <div class="space-y-6">
       <h2 class="text-2xl font-display font-extrabold text-white flex items-center gap-2">
-        <span class="text-purple-500 text-xl font-mono">01/</span> The Question
+        <span class="text-purple-500 text-xl font-mono">01/</span> A Tour of the Site
       </h2>
-      <p>
-        Most F1 prediction projects show a pick and a screenshot of a good race. This one is built around a harder question: <em>when the model says 30%, does that happen about 30% of the time?</em> The site answers that in public with a calibration chart and a record of every forecast it has made.
-      </p>
+      <p>Seven stations, all static HTML and JavaScript reading JSON that a scheduled GitHub Action keeps current.</p>
+      <div class="grid sm:grid-cols-2 gap-6">
+        <figure class="space-y-2">
+          <img src="/Portfolio/assets/f1-oracle/telemetry-hq.webp" alt="Telemetry HQ for the Qatar Grand Prix: live circuit map with car positions, pit-exit rejoin prediction and front-row win odds" width="1600" height="1000" loading="lazy" class="w-full h-auto rounded-lg border border-slate-850" />
+          <figcaption class="text-xs text-slate-500"><strong class="text-slate-300">01 · Telemetry HQ.</strong> Live timing from OpenF1 with a circuit map, a pit-exit rejoin predictor and a full-screen watch mode that polls every 5 seconds.</figcaption>
+        </figure>
+        <figure class="space-y-2">
+          <img src="/Portfolio/assets/f1-oracle/session-replay.webp" alt="Session replay of Qatar qualifying with colored microsector timing for every driver and a synchronized track map" width="1600" height="1000" loading="lazy" class="w-full h-auto rounded-lg border border-slate-850" />
+          <figcaption class="text-xs text-slate-500"><strong class="text-slate-300">02 · Session Replay.</strong> Replays a session microsector by microsector, with a synced track map, gaps and race-control events.</figcaption>
+        </figure>
+        <figure class="space-y-2">
+          <img src="/Portfolio/assets/f1-oracle/telemetry-lab.webp" alt="Telemetry Lab comparing Norris and Verstappen: speed gauges, gears, throttle and brake traces for the same lap" width="1600" height="1000" loading="lazy" class="w-full h-auto rounded-lg border border-slate-850" />
+          <figcaption class="text-xs text-slate-500"><strong class="text-slate-300">03 · Telemetry Lab.</strong> Two drivers' laps side by side, channel by channel: speed, gear, throttle, braking, plus a 3D "ghost duel" on the circuit.</figcaption>
+        </figure>
+        <figure class="space-y-2">
+          <img src="/Portfolio/assets/f1-oracle/season-duels.webp" alt="Season and Duels view for Antonelli: championship lead, teammate gap and a ribbon of mini circuit maps for every round" width="1600" height="1000" loading="lazy" class="w-full h-auto rounded-lg border border-slate-850" />
+          <figcaption class="text-xs text-slate-500"><strong class="text-slate-300">04 · Season &amp; Duels.</strong> Standings, teammate head-to-heads, a ribbon of every round's circuit and full race archive.</figcaption>
+        </figure>
+        <figure class="space-y-2">
+          <img src="/Portfolio/assets/f1-oracle/forecast.webp" alt="Forecast station for the Abu Dhabi Grand Prix: countdown to qualifying and provisional early odds" width="1600" height="1000" loading="lazy" class="w-full h-auto rounded-lg border border-slate-850" />
+          <figcaption class="text-xs text-slate-500"><strong class="text-slate-300">05 · Forecast &amp; Audit.</strong> Provisional odds between races, then locked odds after qualifying, the title outlook and the public track record.</figcaption>
+        </figure>
+        <figure class="space-y-2">
+          <img src="/Portfolio/assets/f1-oracle/race-simulator.webp" alt="Race simulator: projected podium with win percentages, a finish-position histogram and constructor expected points over 10,000 simulated races" width="1600" height="1000" loading="lazy" class="w-full h-auto rounded-lg border border-slate-850" />
+          <figcaption class="text-xs text-slate-500"><strong class="text-slate-300">06 · Race Simulator.</strong> Up to 50,000 Monte Carlo races in the browser. Reorder the grid or knock drivers out and see the finish distribution change.</figcaption>
+        </figure>
+      </div>
     </div>
 
-    {/* Section 2: Results */}
+    {/* Section 2: The forecast */}
     <div class="space-y-4">
       <h2 class="text-2xl font-display font-extrabold text-white flex items-center gap-2">
-        <span class="text-purple-500 text-xl font-mono">02/</span> What the Numbers Say
+        <span class="text-purple-500 text-xl font-mono">02/</span> The Forecast, Scored in Public
       </h2>
+      <p>
+        The visuals sit on top of one question: <em>when the model says 30%, does that happen about 30% of the time?</em> Every forecast is locked before the race, and the site keeps a public record of how each one did.
+      </p>
+      <figure class="space-y-2">
+        <img
+          src="/Portfolio/assets/f1-oracle/calibration-audit.svg"
+          alt="Win-probability calibration curve across 3,642 driver-races and walk-forward log loss with 95% bootstrap intervals against uniform, form-only and pole-sitter baselines"
+          width="880"
+          height="370"
+          loading="lazy"
+          class="w-full h-auto rounded-xl border border-slate-850 bg-[#0d1017]"
+        />
+        <figcaption class="text-xs text-slate-500">
+          Left: predicted win probability vs. how often it actually happened, across 3,642 driver-races. Right: walk-forward log loss with 95% bootstrap intervals against simple baselines.
+        </figcaption>
+      </figure>
       <div class="overflow-x-auto">
-        <table class="w-full text-sm border border-slate-900">
+        <table class="w-full text-sm border border-slate-850">
           <thead class="bg-slate-950 text-slate-400 text-xs uppercase tracking-wider">
-            <tr><th class="text-left p-3">174 races, walk-forward</th><th class="text-right p-3">Top pick wins</th><th class="text-right p-3">Log loss (lower is better)</th></tr>
+            <tr><th class="text-left p-3">180 races, walk-forward</th><th class="text-right p-3">Top pick wins</th><th class="text-right p-3">Log loss (lower is better)</th></tr>
           </thead>
-          <tbody class="divide-y divide-slate-900">
-            <tr><td class="p-3">Random guess</td><td class="p-3 text-right">0%</td><td class="p-3 text-right">3.00</td></tr>
-            <tr><td class="p-3">Pole sitter always wins</td><td class="p-3 text-right">54.0%</td><td class="p-3 text-right">1.53</td></tr>
-            <tr class="text-white font-semibold"><td class="p-3">Winner Oracle</td><td class="p-3 text-right">55.2%</td><td class="p-3 text-right">1.24</td></tr>
+          <tbody class="divide-y divide-slate-850">
+            <tr><td class="p-3">Random guess</td><td class="p-3 text-right">—</td><td class="p-3 text-right">3.01</td></tr>
+            <tr><td class="p-3">Pole sitter always wins</td><td class="p-3 text-right">54.4%</td><td class="p-3 text-right">1.53</td></tr>
+            <tr class="text-white font-semibold"><td class="p-3">Automata</td><td class="p-3 text-right">55.6%</td><td class="p-3 text-right">1.24</td></tr>
           </tbody>
         </table>
       </div>
       <p>
-        The model beats the grid-only baseline on log loss (paired 95% interval −0.45 to −0.16), and its probabilities are close to calibrated. As a single pick it is <strong>no better than the pole sitter</strong>. What it adds is honest odds for everyone else on the grid, and the site says so. Across the first 5 live scored races, the top pick won 60% of the time (log loss 1.30).
+        The odds are close to calibrated and clearly better than "the pole sitter wins" on log loss. As a single pick, though, it's <strong>no better than the pole sitter</strong>. What it adds is honest odds for everyone else on the grid, and the site says so. Across the first 5 live races, the top pick won 3 times.
       </p>
       <figure class="pt-2 space-y-2">
         <img
           src="/Portfolio/assets/f1-oracle/live-odds-card.webp"
-          alt="Automata F1 live provisional win odds card for the Las Vegas Grand Prix"
+          alt="Automata F1 provisional win odds share card for the Las Vegas Grand Prix"
           loading="lazy"
           class="w-full max-w-2xl mx-auto rounded-xl border border-slate-850"
         />
-        <figcaption class="text-xs text-slate-500 text-center">Live forecast share card exported directly from the static GitHub Pages site.</figcaption>
+        <figcaption class="text-xs text-slate-500 text-center">A forecast share card, exported straight from the site.</figcaption>
       </figure>
     </div>
 
@@ -113,8 +150,8 @@ description: 'Calibrated Formula 1 race-winner probabilities from a conditional 
         <span class="text-purple-500 text-xl font-mono">03/</span> Ideas That Didn't Help
       </h2>
       <p>I tested the features people usually assume help, and reported the ones that didn't:</p>
-      <ul class="space-y-3.5 mt-4">
-        <li class="flex items-start gap-3"><span class="text-purple-500 mt-1">✓</span><div><strong class="text-white">My original XGBRanker</strong> on engineered telemetry features (fuel-corrected pace, tyre degradation slopes) scored worse than the simple model on the races it ran on. It's archived, not deleted, so its old predictions can still be scored.</div></li>
+      <ul class="space-y-3.5">
+        <li class="flex items-start gap-3"><span class="text-purple-500 mt-1">✓</span><div><strong class="text-white">My original XGBRanker</strong> on engineered telemetry features (fuel-corrected pace, tyre degradation slopes) scored worse than the simple model. It's archived, not deleted, so its old predictions can still be scored.</div></li>
         <li class="flex items-start gap-3"><span class="text-purple-500 mt-1">✓</span><div><strong class="text-white">Qualifying pace</strong> adds nothing once the grid is known.</div></li>
         <li class="flex items-start gap-3"><span class="text-purple-500 mt-1">✓</span><div><strong class="text-white">Practice-session pace</strong> (107 weekends of lap data) makes the forecast slightly worse.</div></li>
         <li class="flex items-start gap-3"><span class="text-purple-500 mt-1">✓</span><div><strong class="text-white">A joint ten-place model</strong> hurt the win odds, so the finishing-order extension keeps the win odds fixed and adds later places separately.</div></li>
@@ -126,12 +163,12 @@ description: 'Calibrated Formula 1 race-winner probabilities from a conditional 
       <h2 class="text-2xl font-display font-extrabold text-white flex items-center gap-2">
         <span class="text-purple-500 text-xl font-mono">04/</span> How It's Built
       </h2>
-      <ul class="space-y-3.5 mt-4">
-        <li class="flex items-start gap-3"><span class="text-purple-500 mt-1">✓</span><div><strong class="text-white">Model in plain Python.</strong> A conditional logit on the starting grid plus exponentially weighted driver and team form, fitted by Newton's method with a backtracking line search. It uses no numpy and no ML library, so it's easy to read and audit.</div></li>
-        <li class="flex items-start gap-3"><span class="text-purple-500 mt-1">✓</span><div><strong class="text-white">Walk-forward everywhere.</strong> Every race is predicted from earlier races only. A test checks that changing a future result can't change an earlier feature.</div></li>
+      <ul class="space-y-3.5">
+        <li class="flex items-start gap-3"><span class="text-purple-500 mt-1">✓</span><div><strong class="text-white">Model in plain Python.</strong> A conditional logit on the starting grid plus exponentially weighted driver and team form, fitted by Newton's method. No numpy, no ML library, so it's easy to read and audit.</div></li>
+        <li class="flex items-start gap-3"><span class="text-purple-500 mt-1">✓</span><div><strong class="text-white">Walk-forward everywhere.</strong> Every race is predicted from earlier races only, and a test checks that changing a future result can't change an earlier feature.</div></li>
         <li class="flex items-start gap-3"><span class="text-purple-500 mt-1">✓</span><div><strong class="text-white">Tamper-evident log.</strong> Each live record stores the hash of the previous one, and the publisher refuses to log a forecast after a race has started.</div></li>
-        <li class="flex items-start gap-3"><span class="text-purple-500 mt-1">✓</span><div><strong class="text-white">Browser race simulator.</strong> It re-runs a race thousands of times from the exported model parameters. A Node test checks that the JavaScript reproduces the Python win odds to within 2e-6.</div></li>
-        <li class="flex items-start gap-3"><span class="text-purple-500 mt-1">✓</span><div><strong class="text-white">Static and automated.</strong> A scheduled GitHub Action refreshes data every 3 hours on race weekends, freezes the forecast, and rebuilds the JSON the site reads.</div></li>
+        <li class="flex items-start gap-3"><span class="text-purple-500 mt-1">✓</span><div><strong class="text-white">Simulator matches the model.</strong> The browser simulator uses the model's exported parameters, and a Node test checks it reproduces the Python win odds to within 2e-6.</div></li>
+        <li class="flex items-start gap-3"><span class="text-purple-500 mt-1">✓</span><div><strong class="text-white">No build step.</strong> Plain HTML, CSS and ES modules on GitHub Pages. A scheduled Action refreshes data every 3 hours on race weekends; live telemetry comes straight from OpenF1 in the browser.</div></li>
       </ul>
     </div>
 
@@ -139,8 +176,8 @@ description: 'Calibrated Formula 1 race-winner probabilities from a conditional 
 
   {/* Page Navigation */}
   <div class="mt-20 border-t border-slate-900 pt-8 flex justify-between items-center text-xs text-slate-500">
-    <a href="/Portfolio/" class="hover:text-blue-400 hover:underline transition">&larr; Back to Home</a>
-    <span>F1 Winner Oracle</span>
+    <a href="/Portfolio/" class="hover:text-purple-400 hover:underline transition">&larr; Back to Home</a>
+    <span>Automata F1</span>
   </div>
 
 </div>

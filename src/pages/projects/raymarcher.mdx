@@ -23,6 +23,7 @@ description: 'Compiles a spacetime metric into CUDA and WebGPU ray tracers, rend
     </p>
     <div class="flex flex-wrap gap-4 mt-6">
       <a href="https://gilbertorcp.github.io/raymarcher/" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-blue-400 hover:underline font-mono">Live playground (WebGPU) ↗</a>
+      <a href="https://gilbertorcp.github.io/raymarcher/inverse.html" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-blue-400 hover:underline font-mono">Inverse fit ↗</a>
       <a href="https://gilbertorcp.github.io/raymarcher/validation.html" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-blue-400 hover:underline font-mono">Verification page ↗</a>
       <a href="https://github.com/GIlbertoRCP/raymarcher" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-blue-400 hover:underline font-mono">GitHub / raymarcher ↗</a>
     </div>
@@ -33,11 +34,22 @@ description: 'Compiles a spacetime metric into CUDA and WebGPU ray tracers, rend
     <figcaption class="text-xs text-slate-500">A spinning (Kerr) black hole. The red marks are measured, not drawn: a CPU worker traces the shadow edge in double precision and overlays it on the GPU image.</figcaption>
   </figure>
 
+  <div class="grid sm:grid-cols-2 gap-6 -mt-8 mb-16">
+    <figure class="space-y-2">
+      <img src="/Portfolio/assets/raymarcher/wormhole-ellis.webp" alt="An Ellis–Bronnikov wormhole: a gold grid bent into Einstein rings around the throat, with the teal sky of the far universe visible through it" width="1280" height="720" loading="lazy" class="w-full h-auto rounded-lg border border-slate-850" />
+      <figcaption class="text-xs text-slate-500">A traversable wormhole from a 10-line metric file. The teal grid is the sky of the universe on the other side of the throat.</figcaption>
+    </figure>
+    <figure class="space-y-2">
+      <img src="/Portfolio/assets/raymarcher/cuda-viewer-kerr.webp" alt="The native CUDA viewer rendering a Kerr black hole with its accretion disk, next to a settings panel with live timing and capture statistics" width="1600" height="900" loading="lazy" class="w-full h-auto rounded-lg border border-slate-850" />
+      <figcaption class="text-xs text-slate-500">The native CUDA viewer on an RTX 3070, with live trace timing and how many rays were captured, hit the disk or escaped.</figcaption>
+    </figure>
+  </div>
+
   {/* Technical Specifications Table */}
   <section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16 bg-slate-900/30 border border-slate-900 rounded-2xl p-6 shadow-md shadow-black/10">
     <div class="space-y-1">
       <span class="text-[10px] text-slate-500 font-bold uppercase tracking-wider block">Spacetimes</span>
-      <p class="text-sm font-semibold text-white">Schwarzschild, Kerr, Reissner–Nordström, flat</p>
+      <p class="text-sm font-semibold text-white">Schwarzschild, Kerr, Reissner–Nordström, Ellis wormhole, flat</p>
     </div>
     <div class="space-y-1">
       <span class="text-[10px] text-slate-500 font-bold uppercase tracking-wider block">Integrators</span>
@@ -106,8 +118,12 @@ horizon r < 2*M*1.01`}</pre>
         </table>
       </div>
       <p>
-        The CUDA and WebGPU renderers trace the same 27 scenes. Across 14 million pixels, no ray ends differently in the two (captured, escaped, or hitting the disk). The Kerr shadow test isn't trivially satisfiable: a mirrored outline fails it.
+        The CUDA and WebGPU renderers trace the same 27 scenes. Across 14 million pixels, no ray ends differently in the two (captured, escaped, or hitting the disk). The Kerr shadow test isn't trivially satisfiable: a mirrored outline fails it. The wormhole's light bending matches its exact elliptic-integral formula to a relative error below 10⁻⁷.
       </p>
+      <figure class="space-y-2">
+        <img src="/Portfolio/assets/raymarcher/validation-accuracy.webp" alt="Left: RK4 error falling with slope 4 as the step shrinks, for three impact parameters. Right: deflection error against impact parameter for the interactive RK4 and the fp64 RK45 reference, with the 1e-9 validation gate" width="1600" height="657" loading="lazy" class="w-full h-auto rounded-lg border border-slate-850" />
+        <figcaption class="text-xs text-slate-500">Left: the integrator's error falls with exactly 4th-order slope. Right: the fp64 reference stays far below the 10⁻⁹ rad gate; the faster interactive integrator only drifts near the photon sphere.</figcaption>
+      </figure>
     </div>
 
     {/* Section 3: Performance */}
@@ -115,20 +131,10 @@ horizon r < 2*M*1.01`}</pre>
       <h2 class="text-2xl font-display font-extrabold text-white flex items-center gap-2">
         <span class="text-blue-500 text-xl font-mono">03/</span> Performance, Measured
       </h2>
-      <p>Trace kernel only, fp32, 1920 × 1080, on an RTX 3070:</p>
-      <div class="overflow-x-auto">
-        <table class="w-full text-sm border border-slate-900">
-          <thead class="bg-slate-950 text-slate-400 text-xs uppercase tracking-wider">
-            <tr><th class="text-left p-3">Scene</th><th class="text-right p-3">CUDA</th><th class="text-right p-3">WebGPU (Chrome)</th></tr>
-          </thead>
-          <tbody class="divide-y divide-slate-900">
-            <tr><td class="p-3">Kerr a = 0.6, disk, near edge-on</td><td class="p-3 text-right font-mono">62 ms</td><td class="p-3 text-right font-mono">83 ms</td></tr>
-            <tr><td class="p-3">Kerr a = 0.95, no disk, 45°</td><td class="p-3 text-right font-mono">96 ms</td><td class="p-3 text-right font-mono">129 ms</td></tr>
-            <tr><td class="p-3">Schwarzschild, disk, near edge-on</td><td class="p-3 text-right font-mono">39 ms</td><td class="p-3 text-right font-mono">50 ms</td></tr>
-            <tr><td class="p-3">Flat space, disk</td><td class="p-3 text-right font-mono">2.0 ms</td><td class="p-3 text-right font-mono">3.2 ms</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <figure class="space-y-2">
+        <img src="/Portfolio/assets/raymarcher/cuda-vs-webgpu.webp" alt="Bar chart of trace-kernel time at 1920 by 1080 on an RTX 3070. CUDA vs WebGPU: Kerr a=0.95 96 vs 129 ms, Kerr a=0.6 62 vs 83 ms, Schwarzschild 39 vs 50 ms, flat space 2.0 vs 3.2 ms" width="1400" height="716" loading="lazy" class="w-full h-auto rounded-lg border border-slate-850" />
+        <figcaption class="text-xs text-slate-500">Trace kernel only, fp32, 1920 × 1080 on an RTX 3070. The browser's WebGPU version runs within about 1.3× of native CUDA.</figcaption>
+      </figure>
       <p>
         The Kerr kernel got 1.6× faster through three changes. The compiler emits a fused right-hand side that exploits the metric's symmetry and drops derivatives that are identically zero. The kernel is capped at 128 registers so two blocks share an SM. It also uses fast math, which changed no ray fate in the cross-backend set.
       </p>
@@ -137,10 +143,27 @@ horizon r < 2*M*1.01`}</pre>
       </p>
     </div>
 
+    {/* Section 4: Inverse fit */}
+    <div class="space-y-4">
+      <h2 class="text-2xl font-display font-extrabold text-white flex items-center gap-2">
+        <span class="text-blue-500 text-xl font-mono">04/</span> Running It Backwards
+      </h2>
+      <p>
+        The compiler can also differentiate through the ray tracer itself (forward-mode automatic differentiation, through Hamilton's equations and the disk crossings). That turns the renderer into a fitting tool: given a blurry, telescope-like image of a spinning black hole, find the spin and viewing angle that produced it.
+      </p>
+      <figure class="space-y-2">
+        <img src="/Portfolio/assets/raymarcher/inverse-fit.webp" alt="Inverse fit result: target image, fitted image and an all-black residual, a loss curve falling from 1 to 1e-11 in 6 iterations, and the spin-inclination path from the starting guess to the target" width="1581" height="1034" loading="lazy" class="w-full h-auto rounded-lg border border-slate-850" />
+        <figcaption class="text-xs text-slate-500">A run of the <a href="https://gilbertorcp.github.io/raymarcher/inverse.html" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:underline">in-browser fit</a>: starting from spin 0.25 and 42°, it recovered the true spin 0.85 and 65° in 6 iterations (spin error 2 × 10⁻⁶).</figcaption>
+      </figure>
+      <p>
+        The fit runs live in a Web Worker with a damped Gauss–Newton (Levenberg–Marquardt) solver, using exact gradients from the AD rather than finite differences. On top of that I'm building an inference stack for Event Horizon Telescope-style data (an observation model, calibration checks and neural posterior estimation), documented in the repo's phase 4 plan.
+      </p>
+    </div>
+
     {/* Section 4: Limits */}
     <div class="space-y-4">
       <h2 class="text-2xl font-display font-extrabold text-white flex items-center gap-2">
-        <span class="text-blue-500 text-xl font-mono">04/</span> Known Limits
+        <span class="text-blue-500 text-xl font-mono">05/</span> Known Limits
       </h2>
       <ul class="space-y-3.5 mt-4">
         <li class="flex items-start gap-3"><span class="text-blue-500 mt-1">✓</span><div>The disk is an optically thick thin disk; its swirl texture and colour grading are artistic.</div></li>

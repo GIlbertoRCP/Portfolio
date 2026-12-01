@@ -10,7 +10,7 @@ I'm a Computer Science student at CU Denver (B.S., expected May 2027) working on
 |---|---|---|
 | Relativistic Raymarcher | CUDA C++ and WebGPU geodesic tracer for Schwarzschild, Kerr and Reissner-Nordström spacetimes, with cross-backend validation | [raymarcher](https://github.com/GIlbertoRCP/raymarcher) |
 | predictive-audit | Checks a time-series forecasting result against trivial baselines and common leakage mistakes | [predictive_audit](https://github.com/GIlbertoRCP/predictive_audit) |
-| F1 Winner Oracle | Calibrated race-winner odds, frozen before each race in a hash-chained log and scored in public (started as a fork of a classmate's project) | [F1-Prediction](https://github.com/GIlbertoRCP/F1-Prediction) |
+| Automata F1 | Live F1 telemetry site with a 3D showcase and race simulator, built around calibrated win odds frozen before each race and scored in public (started as a fork of a classmate's project) | [F1-Prediction](https://github.com/GIlbertoRCP/F1-Prediction) |
 | Spatial Pipeline: Photo Hotspot Engine | Finds wildlife and nature photo hotspots in geotagged observations using equal-area hexes, Moran's I, Getis-Ord Gi* and seasonal lift | [spatial_pipeline](https://github.com/GIlbertoRCP/spatial_pipeline) |
 | WhispNotes | Native macOS note app with on-device Whisper transcription and a local LLM assistant | [whispNotes](https://github.com/GIlbertoRCP/whispNotes) |
 | Movie Match | Live multiplayer movie guessing game with a server-authoritative engine (in progress) | [movie_match](https://github.com/GIlbertoRCP/movie_match) |
