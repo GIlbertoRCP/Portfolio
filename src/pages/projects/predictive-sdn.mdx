@@ -45,6 +45,18 @@ import SdnTelemetryDemo from '../../components/SdnTelemetryDemo.jsx';
       <p>
         Polling switches constantly catches problems early but buries the controller in traffic. So the pieces talk through Kafka instead of calling each other directly, which keeps the controller small (under 30 MB):
       </p>
+      <figure class="pt-2 space-y-2">
+        <img
+          src="/Portfolio/assets/predictive-sdn/architecture.svg"
+          alt="Predictive SDN decoupled architecture: Mininet and Ryu switches streaming telemetry via Apache Kafka to FastAPI ONNX INT8 inference and Streamlit dashboard"
+          width="880"
+          height="250"
+          class="w-full h-auto rounded-xl border border-slate-850 bg-[#0d1017]"
+        />
+        <figcaption class="text-xs text-slate-500">
+          Decoupled control loop: Mininet switches publish port queues to Kafka, FastAPI scores congestion risk via ONNX INT8 (0.054 ms), and the DQN policy adjusts switch polling cadence and reroutes traffic.
+        </figcaption>
+      </figure>
       <div class="grid sm:grid-cols-3 gap-4 pt-2">
         <div class="bg-slate-950 border border-slate-850 rounded-xl p-5 space-y-2">
           <div class="font-mono text-xs text-blue-400 font-bold">Switches</div>

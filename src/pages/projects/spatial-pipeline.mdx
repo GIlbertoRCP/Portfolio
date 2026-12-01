@@ -26,7 +26,7 @@ description: 'Geospatial analytics engine that finds wildlife and nature photo h
   </header>
 
   {/* Technical Specifications Table */}
-  <section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16 bg-slate-900/30 border border-slate-900 rounded-2xl p-6 shadow-md shadow-black/10">
+  <section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12 bg-slate-900/30 border border-slate-900 rounded-2xl p-6 shadow-md shadow-black/10">
     <div class="space-y-1">
       <span class="text-[10px] text-slate-500 font-bold uppercase tracking-wider block">Projection &amp; Grid</span>
       <p class="text-sm font-semibold text-white">EPSG:5070 Equal-Area Hexes</p>
@@ -44,6 +44,20 @@ description: 'Geospatial analytics engine that finds wildlife and nature photo h
       <p class="text-sm font-semibold text-white">Streamlit + pydeck (deck.gl)</p>
     </div>
   </section>
+
+  {/* Pipeline & Empirical Denver Validation Visual */}
+  <figure class="mb-16 space-y-2">
+    <img
+      src="/Portfolio/assets/spatial-pipeline/pipeline-overview.svg"
+      alt="Spatial Pipeline end-to-end architecture from iNaturalist and YFCC100M ingestion through EPSG:5070 hex binning, Moran's I, Getis-Ord Gi*, and Denver June 2025 validation results"
+      width="880"
+      height="286"
+      class="w-full h-auto rounded-xl border border-slate-850 bg-[#0d1017]"
+    />
+    <figcaption class="text-xs text-slate-500">
+      End-to-end pipeline from geotagged observation ingestion to FDR-corrected Getis-Ord Gi* hotspots, validated on 6,417 Denver-area iNaturalist observations (954 unique observers).
+    </figcaption>
+  </figure>
 
   {/* Content Grid */}
   <div class="space-y-16 text-[15px] text-slate-300 leading-relaxed">

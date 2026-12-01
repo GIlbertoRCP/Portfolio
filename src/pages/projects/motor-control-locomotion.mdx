@@ -23,9 +23,21 @@ description: 'A 3D MuJoCo humanoid trained with PPO to cross bumps and a ramp. I
     </div>
   </header>
 
-  {/* Demo */}
+  {/* Demo (compressed MP4/WebM, ~89% smaller than the 2.9 MB GIF) */}
   <figure class="mb-16 space-y-2">
-    <img src="/Portfolio/assets/locomotion-v33.gif" alt="The v33 policy climbing the ramp in a low lunge and throwing itself onto the landing pad" width="480" height="270" class="w-full max-w-2xl mx-auto rounded-xl border border-slate-850" />
+    <video
+      class="w-full max-w-2xl mx-auto rounded-xl border border-slate-850 bg-black"
+      width="480"
+      height="270"
+      autoplay
+      loop
+      muted
+      playsinline
+      controls
+    >
+      <source src="/Portfolio/assets/locomotion-v33.mp4" type="video/mp4" />
+      <source src="/Portfolio/assets/locomotion-v33.webm" type="video/webm" />
+    </video>
     <figcaption class="text-xs text-slate-500 text-center">The v33 policy. No forces are applied to the robot; every movement comes from the policy.</figcaption>
   </figure>
 
@@ -52,6 +64,28 @@ description: 'A 3D MuJoCo humanoid trained with PPO to cross bumps and a ramp. I
       <p>
         v30 falls about two-thirds of the way up the ramp. v33 climbs it in a low lunge and throws itself off the top onto the pad. It crosses the course, but it doesn't stay upright afterwards, so it isn't walking calmly onto the pad either.
       </p>
+
+      {/* Training progression curves from the repo */}
+      <div class="space-y-4 pt-4">
+        <figure class="space-y-1.5">
+          <img
+            src="/Portfolio/assets/locomotion/ep_rew_mean.webp"
+            alt="TensorBoard rollout mean episode reward across 160M PPO training steps, each color representing one reward-shaping chunk"
+            loading="lazy"
+            class="w-full h-auto rounded-xl border border-slate-850 bg-[#1a1a1a]"
+          />
+          <figcaption class="text-xs text-slate-500">Mean episode reward (<code class="text-emerald-300">rollout/ep_rew_mean</code>) across the ~160M-step chunked training chain; each color is a separate resumed reward stage.</figcaption>
+        </figure>
+        <figure class="space-y-1.5">
+          <img
+            src="/Portfolio/assets/locomotion/ep_len_mean.webp"
+            alt="TensorBoard rollout mean episode length across 160M PPO training steps"
+            loading="lazy"
+            class="w-full h-auto rounded-xl border border-slate-850 bg-[#1a1a1a]"
+          />
+          <figcaption class="text-xs text-slate-500">Mean episode length (<code class="text-emerald-300">rollout/ep_len_mean</code>) across the same training stages, showing survival rising as gait stability improves.</figcaption>
+        </figure>
+      </div>
     </div>
 
     {/* Section 2: The honest re-check */}

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 250" width="880" height="250" role="img" aria-label="Predictive SDN decoupled Kafka, PyTorch LSTM, ONNX INT8, and DQN polling architecture">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#60a5fa"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24"/>
+    </marker>
+    <style>
+      .bg { fill: #0d1017; }
+      .border { fill: none; stroke: #1e293b; stroke-width: 1; }
+      .box { fill: #131926; stroke: #1e293b; stroke-width: 1.2; }
+      .box-hi { fill: #101d35; stroke: #2563eb; stroke-width: 1.4; }
+      .tag { font: 700 9.5px "JetBrains Mono", ui-monospace, monospace; fill: #60a5fa; letter-spacing: 0.05em; }
+      .title { font: 700 13px Inter, system-ui, sans-serif; fill: #f8fafc; }
+      .sub { font: 400 11px Inter, system-ui, sans-serif; fill: #94a3b8; }
+      .mono { font: 600 10px "JetBrains Mono", ui-monospace, monospace; fill: #cbd5e1; }
+    </style>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="879" height="249" rx="12" class="bg"/>
+  <rect x="0.5" y="0.5" width="879" height="249" rx="12" class="border"/>
+
+  <!-- Node 1: Mininet + Ryu -->
+  <g transform="translate(24, 38)">
+    <rect width="176" height="122" rx="10" class="box"/>
+    <text x="14" y="24" class="tag">01 · DATA PLANE</text>
+    <text x="14" y="46" class="title">Mininet + Ryu</text>
+    <text x="14" y="66" class="sub">OpenFlow switches</text>
+    <text x="14" y="83" class="sub">Port queue telemetry</text>
+    <rect x="14" y="94" width="148" height="18" rx="4" fill="#0d1017" stroke="#1e293b"/>
+    <text x="88" y="106" text-anchor="middle" class="mono" fill="#34d399">Controller &lt; 30 MB</text>
+  </g>
+
+  <!-- Arrow 1->2 -->
+  <line x1="200" y1="86" x2="236" y2="86" stroke="#60a5fa" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="218" y="76" text-anchor="middle" class="mono" fill="#94a3b8">stats</text>
+
+  <!-- Node 2: Kafka -->
+  <g transform="translate(242, 38)">
+    <rect width="154" height="122" rx="10" class="box"/>
+    <text x="14" y="24" class="tag">02 · EVENT BUS</text>
+    <text x="14" y="46" class="title">Apache Kafka</text>
+    <text x="14" y="66" class="sub">Decouples telemetry</text>
+    <text x="14" y="83" class="sub">&amp; control topics</text>
+    <rect x="14" y="94" width="126" height="18" rx="4" fill="#0d1017" stroke="#1e293b"/>
+    <text x="77" y="106" text-anchor="middle" class="mono">telemetry / actions</text>
+  </g>
+
+  <!-- Arrow 2->3 -->
+  <line x1="396" y1="86" x2="432" y2="86" stroke="#60a5fa" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="414" y="76" text-anchor="middle" class="mono" fill="#94a3b8">stream</text>
+
+  <!-- Node 3: Inference Service -->
+  <g transform="translate(438, 38)">
+    <rect width="224" height="122" rx="10" class="box-hi"/>
+    <text x="14" y="24" class="tag" fill="#93c5fd">03 · FASTAPI INFERENCE</text>
+    <text x="14" y="46" class="title">LSTM + DQN (ONNX INT8)</text>
+    <text x="14" y="66" class="sub">• Sliding-window congestion score</text>
+    <text x="14" y="83" class="sub">• Adaptive 1s vs 5s polling policy</text>
+    <rect x="14" y="94" width="196" height="18" rx="4" fill="#0b1f1a" stroke="#065f46"/>
+    <text x="112" y="106" text-anchor="middle" class="mono" fill="#34d399">0.054 ms · 214 KB (3.2× faster)</text>
+  </g>
+
+  <!-- Arrow 3->4 -->
+  <line x1="662" y1="86" x2="698" y2="86" stroke="#60a5fa" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="680" y="76" text-anchor="middle" class="mono" fill="#94a3b8">logs</text>
+
+  <!-- Node 4: Streamlit -->
+  <g transform="translate(704, 38)">
+    <rect width="152" height="122" rx="10" class="box"/>
+    <text x="14" y="24" class="tag">04 · MONITOR</text>
+    <text x="14" y="46" class="title">Streamlit UI</text>
+    <text x="14" y="66" class="sub">Live topology</text>
+    <text x="14" y="83" class="sub">Throughput &amp;</text>
+    <text x="14" y="99" class="sub">reroute audit log</text>
+  </g>
+
+  <!-- Feedback Loop: Node 3 -> Node 2 -> Node 1 -->
+  <path d="M 550 160 L 550 206 L 112 206 L 112 164" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrow-amber)"/>
+  <rect x="211" y="194" width="264" height="24" rx="5" fill="#1c1609" stroke="#78350f"/>
+  <text x="343" y="210" text-anchor="middle" class="mono" fill="#fbbf24">Reroute flow rules &amp; polling cadence</text>
+</svg>

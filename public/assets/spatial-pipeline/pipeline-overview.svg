@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 286" width="880" height="286" role="img" aria-label="Spatial Pipeline wildlife photo hotspot architecture and Denver June 2025 validation">
+  <defs>
+    <marker id="arr-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#22d3ee"/>
+    </marker>
+    <style>
+      .bg { fill: #0d1017; }
+      .border { fill: none; stroke: #1e293b; stroke-width: 1; }
+      .box { fill: #131926; stroke: #1e293b; stroke-width: 1.2; }
+      .box-hi { fill: #0e1e26; stroke: #0891b2; stroke-width: 1.4; }
+      .tag { font: 700 9.5px "JetBrains Mono", ui-monospace, monospace; fill: #22d3ee; letter-spacing: 0.05em; }
+      .title { font: 700 13px Inter, system-ui, sans-serif; fill: #f8fafc; }
+      .sub { font: 400 11px Inter, system-ui, sans-serif; fill: #94a3b8; }
+      .mono { font: 600 10px "JetBrains Mono", ui-monospace, monospace; fill: #cbd5e1; }
+    </style>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="879" height="285" rx="12" class="bg"/>
+  <rect x="0.5" y="0.5" width="879" height="285" rx="12" class="border"/>
+
+  <!-- Pipeline Row -->
+  <g transform="translate(24, 26)">
+    <rect width="184" height="118" rx="10" class="box"/>
+    <text x="14" y="22" class="tag">01 · INGESTION</text>
+    <text x="14" y="43" class="title">iNaturalist &amp; YFCC100M</text>
+    <text x="14" y="63" class="sub">• Cursor paging (id_above)</text>
+    <text x="14" y="79" class="sub">• Drops obscured / &gt;1 km GPS</text>
+    <text x="14" y="95" class="sub">• Resumable Parquet cache</text>
+  </g>
+
+  <line x1="208" y1="85" x2="238" y2="85" stroke="#22d3ee" stroke-width="1.8" marker-end="url(#arr-c)"/>
+
+  <g transform="translate(244, 26)">
+    <rect width="194" height="118" rx="10" class="box"/>
+    <text x="14" y="22" class="tag">02 · EQUAL-AREA HEXES</text>
+    <text x="14" y="43" class="title">EPSG:5070 + Dedupe</text>
+    <text x="14" y="63" class="sub">• WGS84 → Albers meters</text>
+    <text x="14" y="79" class="sub">• 1 km pointy-top hex grid</text>
+    <text x="14" y="95" class="sub">• 1 vote / photographer / hex</text>
+  </g>
+
+  <line x1="438" y1="85" x2="468" y2="85" stroke="#22d3ee" stroke-width="1.8" marker-end="url(#arr-c)"/>
+
+  <g transform="translate(474, 26)">
+    <rect width="198" height="118" rx="10" class="box-hi"/>
+    <text x="14" y="22" class="tag" fill="#67e8f9">03 · SPATIAL STATS</text>
+    <text x="14" y="43" class="title">Moran's I, Gi* &amp; Lift</text>
+    <text x="14" y="63" class="sub">• Share-normalized Moran's I</text>
+    <text x="14" y="79" class="sub">• Local Getis-Ord Gi* + BH-FDR</text>
+    <text x="14" y="95" class="sub">• Month &amp; hour temporal lift</text>
+  </g>
+
+  <line x1="672" y1="85" x2="702" y2="85" stroke="#22d3ee" stroke-width="1.8" marker-end="url(#arr-c)"/>
+
+  <g transform="translate(708, 26)">
+    <rect width="148" height="118" rx="10" class="box"/>
+    <text x="14" y="22" class="tag">04 · EXPLORER</text>
+    <text x="14" y="43" class="title">deck.gl Map</text>
+    <text x="14" y="63" class="sub">• Log-scaled hex ramp</text>
+    <text x="14" y="79" class="sub">• Month &amp; group filters</text>
+    <text x="14" y="95" class="sub">• Shareable ?hex= URL</text>
+  </g>
+
+  <!-- Validation Band: Denver June 2025 -->
+  <line x1="24" y1="166" x2="856" y2="166" stroke="#1e293b" stroke-width="1"/>
+  <text x="24" y="188" class="tag" fill="#fbbf24">EMPIRICAL CHECK · DENVER METRO (JUNE 2025: 6,417 OBSERVATIONS · 954 UNIQUE OBSERVERS)</text>
+
+  <g transform="translate(24, 200)">
+    <rect width="268" height="62" rx="8" fill="#131926" stroke="#1e293b"/>
+    <circle cx="20" cy="24" r="5" fill="#f97316"/>
+    <text x="34" y="28" class="title" font-size="12">Black-tailed prairie dogs</text>
+    <text x="34" y="47" class="sub">★ Rocky Mountain Arsenal Refuge</text>
+
+    <rect x="282" width="268" height="62" rx="8" fill="#131926" stroke="#1e293b"/>
+    <circle cx="302" cy="24" r="5" fill="#38bdf8"/>
+    <text x="316" y="28" class="title" font-size="12">Mallards &amp; waterfowl</text>
+    <text x="316" y="47" class="sub">★ South Platte River &amp; city lakes</text>
+
+    <rect x="564" width="268" height="62" rx="8" fill="#131926" stroke="#1e293b"/>
+    <circle cx="584" cy="24" r="5" fill="#34d399"/>
+    <text x="598" y="28" class="title" font-size="12">Pinewoods geranium</text>
+    <text x="598" y="47" class="sub">★ Western foothills corridor</text>
+  </g>
+</svg>

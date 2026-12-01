@@ -25,6 +25,20 @@ description: 'A tool that checks time-series forecasting results against trivial
     </div>
   </header>
 
+  {/* Visual Proof: Empirical Audit + Monte Carlo Calibration */}
+  <figure class="mb-16 space-y-2">
+    <img
+      src="/Portfolio/assets/predictive-audit/hero-dark.svg"
+      alt="predictive-audit empirical findings on Case 04 IEEE ICC 2021 RMSE and Monte Carlo null false-positive rate calibration"
+      width="880"
+      height="356"
+      class="w-full h-auto rounded-xl border border-slate-850 bg-[#0d1017]"
+    />
+    <figcaption class="text-xs text-slate-500">
+      Left: FFT-detected 339-minute replay-loop baseline vs. published RNNs on Case 04 (IEEE ICC 2021). Right: 400-trial Monte Carlo Type I error calibration under H₀ showing Politis–White block bootstrapping cutting false positives 5.4×–6.2× over i.i.d. resampling.
+    </figcaption>
+  </figure>
+
   {/* Content Grid */}
   <div class="space-y-16 text-[15px] text-slate-300 leading-relaxed">
 

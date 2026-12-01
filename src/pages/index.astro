@@ -13,24 +13,26 @@ const accents = {
   emerald: { text: 'text-emerald-400', hover: 'group-hover:text-emerald-400' },
 };
 
+// Top 4 flagships — locked 1:1 with the top 4 projects on the resume PDF.
 const featured = [
   {
-    title: 'Raymarcher: Light in Curved Spacetime',
+    title: 'Raymarcher: GPU Ray Tracer for Curved Spacetime',
     slug: 'raymarcher',
     thumb: 'raymarcher.jpg',
     accent: 'blue',
     summary: 'A compiler turns a spacetime metric into CUDA and WebGPU ray tracers that render black holes in real time.',
-    result: 'Physics matches Bardeen (1973) and other published results to 10⁻¹⁰. CUDA and WebGPU agree on all 14M test pixels.',
+    result: 'Matches Bardeen (1973) to 10⁻¹⁰, hits 10.4 TFLOP/s on an RTX 3070 (1.6× Nsight speedup), and agrees across all 14M CUDA/WebGPU test pixels.',
     tags: ['CUDA C++', 'WebGPU', 'TypeScript'],
     code: 'https://github.com/GIlbertoRCP/raymarcher',
     live: 'https://gilbertorcp.github.io/raymarcher/',
   },
   {
-    title: 'predictive-audit',
+    title: 'predictive-audit: Does Your Forecast Beat Persistence?',
     slug: 'predictive-audit',
+    thumb: 'predictive-audit.svg',
     accent: 'amber',
-    summary: 'Checks forecasting results against trivial baselines and evaluation leaks. I built it after finding my own team’s model failed.',
-    result: 'Ran it on 6 results, including an IEEE paper and a Microsoft Azure trace: 5 don’t beat simple baselines once evaluated properly.',
+    summary: 'Statistical validation engine and CI gate checking forecasting models against causal baselines and leakage mistakes.',
+    result: '5 of 6 published results fail (incl. IEEE ICC 2021 & Microsoft Azure trace). Prefix-sum block bootstrap is 100× faster and cuts null FPR 5–6×.',
     tags: ['Python', 'Time series', 'Bootstrap'],
     code: 'https://github.com/GIlbertoRCP/predictive_audit',
     live: 'https://gilbertorcp.github.io/predictive_audit/',
@@ -41,78 +43,80 @@ const featured = [
     slug: 'f1-oracle',
     thumb: 'f1-oracle.jpg',
     accent: 'purple',
-    summary: 'Calibrated race-winner odds, frozen before each race in a hash-chained log and scored in public.',
-    result: 'Log loss 1.24 vs 1.53 for “pole sitter wins” over 174 walk-forward races. No better as a single pick, and the site says so.',
+    summary: 'Calibrated race-winner odds, frozen before each race in a SHA-256 hash-chained log and scored in public.',
+    result: 'Log loss 1.24 vs 1.53 for “pole sitter wins” across 180 walk-forward races (95% CI excludes 0); 60% top-1 across 5 live scored races.',
     tags: ['Python', 'GitHub Actions', 'JavaScript'],
     code: 'https://github.com/GIlbertoRCP/F1-Prediction',
     live: 'https://gilbertorcp.github.io/F1-Prediction/',
   },
   {
-    title: 'Spatial Pipeline: Photo Hotspot Engine',
+    title: 'Spatial Pipeline: Wildlife Photo Hotspot Engine',
     slug: 'spatial-pipeline',
-    thumb: 'spatial-pipeline.jpg',
+    thumb: 'spatial-pipeline.svg',
     accent: 'cyan',
-    summary: 'Finds wildlife and nature photo hotspots in geotagged observations using equal-area hexes, unique-photographer counts, Moran’s I and Getis-Ord Gi*.',
-    result: 'On a month of Denver-area iNaturalist data (6,417 observations, 954 observers), significant Gi* hotspots land where a naturalist would point you.',
+    summary: 'Finds wildlife and nature photo hotspots in iNaturalist and YFCC100M data using equal-area hexes, unique photographers, Moran’s I and Getis-Ord Gi*.',
+    result: 'On 6,417 Denver iNaturalist observations (954 observers), FDR-corrected Gi* hotspots match known wildlife habitats; verified against textbook formulas.',
     tags: ['Python', 'Spatial stats', 'deck.gl'],
     code: 'https://github.com/GIlbertoRCP/spatial_pipeline',
     live: 'https://gilbertorcp.github.io/spatial_pipeline/',
     liveLabel: 'Docs',
   },
+];
+
+// Strong supporting domain projects (Desktop, RL, Networking, Embedded).
+const supporting = [
   {
     title: 'WhispNotes',
     slug: 'whisp-notes',
-    thumb: 'whispnotes.jpg',
     accent: 'cyan',
-    summary: 'Native macOS note app with on-device Whisper transcription, a local Gemma 3 assistant and a knowledge graph.',
-    result: 'Ships as a DMG through GitHub Releases, with CI and a test suite.',
+    summary: 'Native macOS SwiftUI note app with on-device whisper.cpp transcription, speaker diarization, a local Gemma 3 assistant, and a force-directed note graph. Ships as a signed DMG (v1.7.0) via GitHub Releases with CI.',
     tags: ['Swift', 'SwiftUI', 'whisper.cpp'],
     code: 'https://github.com/GIlbertoRCP/whispNotes',
     live: 'https://github.com/GIlbertoRCP/whispNotes/releases',
     liveLabel: 'Download',
   },
   {
-    title: 'Movie Match',
-    slug: 'movie-matcher',
-    accent: 'purple',
-    summary: 'Live multiplayer game: race your friends to name a movie from a pixelated poster, a still or a redacted plot. In progress.',
-    result: 'The server runs every room and timer and never sends the answer early, so clients can’t cheat. 115 tests, including full rounds over real sockets.',
-    tags: ['React', 'Socket.IO', 'Node'],
-    code: 'https://github.com/GIlbertoRCP/movie_match',
-  },
-];
-
-const more = [
-  {
-    title: 'Humanoid Locomotion',
+    title: 'Humanoid Locomotion with Deep RL',
     slug: 'motor-control-locomotion',
     accent: 'emerald',
-    summary: 'PPO humanoid in MuJoCo that crosses bumps and a ramp using 5 rangefinder rays. Re-checking it showed the demo had a speed assist; a fine-tune now crosses in 62–72% of runs without it.',
-    tags: ['MuJoCo', 'PPO', 'Reward shaping'],
+    summary: 'PPO humanoid in MuJoCo (~160M steps) crossing bumps and an 8° ramp via 5 torso rangefinders. Re-checking exposed a playback speed assist; a 5M-step fine-tune (v33) crosses in 62–72% of unassisted runs.',
+    tags: ['MuJoCo', 'PPO', 'Stable-Baselines3'],
     code: 'https://github.com/GIlbertoRCP/Humanoid-locomotion',
-  },
-  {
-    title: 'Wireless EOD Rover',
-    slug: 'bomb-squad-robot',
-    accent: 'blue',
-    summary: 'Three ESP32 nodes over ESP-NOW: a controller, a Mecanum rover with a 4-DOF claw that senses shaking, and a wire-pull bomb prop.',
-    tags: ['ESP32', 'ESP-NOW', 'C++'],
-  },
-  {
-    title: 'Literature Companion',
-    slug: 'literature-companion',
-    accent: 'emerald',
-    summary: 'Local desktop RAG app for papers and codebases: BM25 + dense retrieval fused with RRF, and SM-2 flashcards.',
-    tags: ['Tauri', 'FastAPI', 'ChromaDB'],
-    code: 'https://github.com/GIlbertoRCP/ficP',
   },
   {
     title: 'Predictive SDN (team of 4)',
     slug: 'predictive-sdn',
     accent: 'blue',
-    summary: 'Kafka-based SDN telemetry with LSTM congestion forecasting and a DQN polling agent, in Mininet. Course project.',
-    tags: ['Kafka', 'PyTorch', 'Mininet'],
+    summary: 'Mininet + Ryu switches streaming telemetry over Kafka to a FastAPI LSTM/DQN service. ONNX INT8 export cut inference to 0.054 ms (3.2× faster, 73% smaller); auditing its F1 score later inspired predictive-audit.',
+    tags: ['Kafka', 'PyTorch', 'ONNX INT8'],
     code: 'https://github.com/GIlbertoRCP/Predictive_Activation',
+  },
+  {
+    title: 'Wireless EOD Rover',
+    slug: 'bomb-squad-robot',
+    accent: 'blue',
+    summary: 'Three ESP32 nodes communicating peer-to-peer over ESP-NOW: an LCD controller, a Mecanum rover with a 4-DOF claw and MPU6050 tremor detection, and a wire-pull target prop.',
+    tags: ['ESP32', 'ESP-NOW', 'C++'],
+  },
+];
+
+// Secondary / in-progress projects.
+const archive = [
+  {
+    title: 'Literature Companion',
+    slug: 'literature-companion',
+    accent: 'emerald',
+    summary: 'Local desktop RAG app for papers and codebases: BM25 + dense retrieval fused with Reciprocal Rank Fusion, and SM-2 flashcards.',
+    tags: ['Tauri', 'FastAPI', 'ChromaDB'],
+    code: 'https://github.com/GIlbertoRCP/ficP',
+  },
+  {
+    title: 'Movie Match (in progress)',
+    slug: 'movie-matcher',
+    accent: 'purple',
+    summary: 'Server-authoritative multiplayer movie guessing game with anti-cheat pixel/crop/redacted clues and 115 socket integration tests.',
+    tags: ['React', 'Socket.IO', 'Node'],
+    code: 'https://github.com/GIlbertoRCP/movie_match',
   },
 ];
 
@@ -126,6 +130,7 @@ const skills = [
 ];
 
 const certs = [
+  { name: 'Building Agentic AI Applications with Large Language Models', issued: 'November 2026', url: 'https://learn.nvidia.com/certificates?id=LQuhKMk5RPuGaYdEC-X7wA' },
   { name: 'Building RAG Agents with LLMs', issued: 'November 2026', url: 'https://learn.nvidia.com/certificates?id=mLIN0nBrTV2hXFALcbVM3Q' },
   { name: 'Generative AI with Diffusion Models', issued: 'October 2026', url: 'https://learn.nvidia.com/certificates?id=vEq-w5ssQaG2Emi6CRZcJw' },
   { name: 'Building Transformer-Based NLP Applications', issued: 'September 2026', url: 'https://learn.nvidia.com/certificates?id=7VhTQxgiSbSwfn2ZcEyPHw' },
@@ -172,33 +177,27 @@ const certs = [
       </div>
     </section>
 
-    <!-- Featured Projects -->
+    <!-- Flagship Projects (Top 4 — Resume Parity) -->
     <section id="projects" class="space-y-8 scroll-mt-20">
       <div class="border-b border-slate-850 pb-4">
         <h2 class="text-2xl font-display font-extrabold text-white tracking-tight">Featured projects</h2>
-        <p class="text-sm text-slate-400 mt-1">Each card lists one measured result. The case study covers how it was measured.</p>
+        <p class="text-sm text-slate-400 mt-1">Four flagship systems matching my resume. Each card lists one measured result; the case study covers how it was verified.</p>
       </div>
 
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="grid sm:grid-cols-2 gap-6">
         {featured.map((p) => {
           const a = accents[p.accent];
           return (
             <article class="bg-[#0f1115] border border-slate-850 flex flex-col transition-all duration-200 hover:border-slate-700 shadow-flat-slate group overflow-hidden">
               <a href={`${base}/projects/${p.slug}`} class="block" tabindex="-1" aria-hidden="true">
-                {p.thumb ? (
-                  <img src={`${base}/assets/thumbs/${p.thumb}`} alt="" width="640" height="360" loading="lazy" class="w-full aspect-video object-cover border-b border-slate-850" />
-                ) : (
-                  <div class="w-full aspect-video border-b border-slate-850 bg-slate-950 flex items-center justify-center">
-                    <span class={`font-display font-extrabold text-2xl ${a.text} opacity-60`}>{p.title}</span>
-                  </div>
-                )}
+                <img src={`${base}/assets/thumbs/${p.thumb}`} alt="" width="640" height="360" loading="lazy" class="w-full aspect-video object-cover border-b border-slate-850 bg-slate-950" />
               </a>
-              <div class="p-5 flex flex-col flex-grow">
+              <div class="p-6 flex flex-col flex-grow">
                 <h3 class={`text-lg font-display font-extrabold text-white mb-2 tracking-tight transition ${a.hover}`}>
                   <a href={`${base}/projects/${p.slug}`}>{p.title}</a>
                 </h3>
                 <p class="text-slate-400 text-sm leading-relaxed mb-3">{p.summary}</p>
-                <p class="text-slate-300 text-sm leading-relaxed mb-4 border-l-2 border-slate-700 pl-3">{p.result}</p>
+                <p class="text-slate-200 text-sm leading-relaxed mb-4 border-l-2 border-slate-700 pl-3">{p.result}</p>
                 <div class="flex flex-wrap gap-1.5 mb-5 font-mono text-xs mt-auto">
                   {p.tags.map((t) => <span class="px-2 py-0.5 bg-slate-900 border border-slate-850 text-slate-400">{t}</span>)}
                 </div>
@@ -214,15 +213,15 @@ const certs = [
       </div>
     </section>
 
-    <!-- More Projects -->
+    <!-- Supporting Projects -->
     <section class="space-y-8">
       <div class="border-b border-slate-850 pb-4">
         <h2 class="text-2xl font-display font-extrabold text-white tracking-tight">More projects</h2>
-        <p class="text-sm text-slate-400 mt-1">Coursework, team projects and earlier work.</p>
+        <p class="text-sm text-slate-400 mt-1">Shipped desktop apps, reinforcement learning, networking, and embedded hardware.</p>
       </div>
 
       <div class="grid sm:grid-cols-2 gap-6">
-        {more.map((p) => {
+        {supporting.map((p) => {
           const a = accents[p.accent];
           return (
             <article class="bg-[#0f1115] border border-slate-850 p-5 flex flex-col transition-all duration-200 hover:border-slate-700 shadow-flat-slate group">
@@ -236,10 +235,38 @@ const certs = [
               <div class="flex flex-wrap gap-4 font-mono text-sm font-bold">
                 <a href={`${base}/projects/${p.slug}`} class={`${a.text} hover:underline`}>Case study &rarr;</a>
                 {p.code && <a href={p.code} target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white">Code ↗</a>}
+                {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white">{p.liveLabel ?? 'Live'} ↗</a>}
               </div>
             </article>
           );
         })}
+      </div>
+
+      <!-- Secondary / In-Progress Compact Strip -->
+      <div class="pt-2 space-y-3">
+        <h3 class="text-xs font-mono font-bold uppercase tracking-widest text-slate-500">Additional &amp; in-progress</h3>
+        <div class="grid sm:grid-cols-2 gap-4">
+          {archive.map((p) => {
+            const a = accents[p.accent];
+            return (
+              <article class="bg-slate-950/70 border border-slate-850/80 p-4 flex flex-col transition hover:border-slate-700 group">
+                <div class="flex items-baseline justify-between gap-2 mb-1.5">
+                  <h4 class={`text-sm font-display font-bold text-slate-200 transition ${a.hover}`}>
+                    <a href={`${base}/projects/${p.slug}`}>{p.title}</a>
+                  </h4>
+                  <div class="flex gap-3 font-mono text-xs font-bold shrink-0">
+                    <a href={`${base}/projects/${p.slug}`} class={`${a.text} hover:underline`}>Details &rarr;</a>
+                    {p.code && <a href={p.code} target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-white">Code ↗</a>}
+                  </div>
+                </div>
+                <p class="text-slate-400 text-xs leading-relaxed mb-3">{p.summary}</p>
+                <div class="flex flex-wrap gap-1.5 font-mono text-[11px] mt-auto">
+                  {p.tags.map((t) => <span class="px-1.5 py-0.5 bg-slate-900/80 border border-slate-850 text-slate-500">{t}</span>)}
+                </div>
+              </article>
+            );
+          })}
+        </div>
       </div>
     </section>
 

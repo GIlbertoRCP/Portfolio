@@ -30,24 +30,38 @@ description: 'Calibrated Formula 1 race-winner probabilities from a conditional 
   </header>
 
   {/* Technical Specifications Table */}
-  <section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16 bg-slate-900/30 border border-slate-900 rounded-2xl p-6 shadow-md shadow-black/10">
+  <section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12 bg-slate-900/30 border border-slate-900 rounded-2xl p-6 shadow-md shadow-black/10">
     <div class="space-y-1">
       <span class="text-[10px] text-slate-500 font-bold uppercase tracking-wider block">Model</span>
       <p class="text-sm font-semibold text-white">Conditional logit (plain Python)</p>
     </div>
     <div class="space-y-1">
       <span class="text-[10px] text-slate-500 font-bold uppercase tracking-wider block">Evaluation</span>
-      <p class="text-sm font-semibold text-white">174 races, walk-forward</p>
+      <p class="text-sm font-semibold text-white">180 races walk-forward · 5 live</p>
     </div>
     <div class="space-y-1">
       <span class="text-[10px] text-slate-500 font-bold uppercase tracking-wider block">Data</span>
-      <p class="text-sm font-semibold text-white">Jolpica-F1 API, FastF1</p>
+      <p class="text-sm font-semibold text-white">Jolpica-F1, OpenF1, FastF1</p>
     </div>
     <div class="space-y-1">
       <span class="text-[10px] text-slate-500 font-bold uppercase tracking-wider block">Tests</span>
-      <p class="text-sm font-semibold text-white">85 (68 Python, 17 JS)</p>
+      <p class="text-sm font-semibold text-white">126 (80 Python, 46 JS)</p>
     </div>
   </section>
+
+  {/* Visual Proof: Calibration Reliability Curve + Log Loss Comparison */}
+  <figure class="mb-16 space-y-2">
+    <img
+      src="/Portfolio/assets/f1-oracle/calibration-audit.svg"
+      alt="F1 Winner Oracle win-probability calibration curve across 3,642 driver-races and walk-forward log-loss comparison with 95% bootstrap confidence intervals"
+      width="880"
+      height="370"
+      class="w-full h-auto rounded-xl border border-slate-850 bg-[#0d1017]"
+    />
+    <figcaption class="text-xs text-slate-500">
+      Left: Predicted win probability vs. observed win rate across 3,642 driver-races from <code class="text-purple-300">site/data/track_record.json</code>. Right: Walk-forward log loss with 95% bootstrap confidence intervals against uniform, form-only, and pole-sitter baselines.
+    </figcaption>
+  </figure>
 
   {/* Content Grid */}
   <div class="space-y-16 text-[15px] text-slate-300 leading-relaxed">
@@ -80,8 +94,17 @@ description: 'Calibrated Formula 1 race-winner probabilities from a conditional 
         </table>
       </div>
       <p>
-        The model beats the grid-only baseline on log loss (paired 95% interval −0.45 to −0.16), and its probabilities are close to calibrated. As a single pick it is <strong>no better than the pole sitter</strong>. What it adds is honest odds for everyone else on the grid, and the site says so.
+        The model beats the grid-only baseline on log loss (paired 95% interval −0.45 to −0.16), and its probabilities are close to calibrated. As a single pick it is <strong>no better than the pole sitter</strong>. What it adds is honest odds for everyone else on the grid, and the site says so. Across the first 5 live scored races, the top pick won 60% of the time (log loss 1.30).
       </p>
+      <figure class="pt-2 space-y-2">
+        <img
+          src="/Portfolio/assets/f1-oracle/live-odds-card.webp"
+          alt="Automata F1 live provisional win odds card for the Las Vegas Grand Prix"
+          loading="lazy"
+          class="w-full max-w-2xl mx-auto rounded-xl border border-slate-850"
+        />
+        <figcaption class="text-xs text-slate-500 text-center">Live forecast share card exported directly from the static GitHub Pages site.</figcaption>
+      </figure>
     </div>
 
     {/* Section 3: Negative results */}
