@@ -1,84 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 286" width="880" height="286" role="img" aria-label="Spatial Pipeline wildlife photo hotspot architecture and Denver June 2025 validation">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 264" width="880" height="264" role="img" aria-label="Spatial Pipeline architecture and Denver June 2025 validation">
   <defs>
-    <marker id="arr-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#22d3ee"/>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#71717a"/>
     </marker>
     <style>
-      .bg { fill: #0d1017; }
-      .border { fill: none; stroke: #1e293b; stroke-width: 1; }
-      .box { fill: #131926; stroke: #1e293b; stroke-width: 1.2; }
-      .box-hi { fill: #0e1e26; stroke: #0891b2; stroke-width: 1.4; }
-      .tag { font: 700 9.5px "JetBrains Mono", ui-monospace, monospace; fill: #22d3ee; letter-spacing: 0.05em; }
-      .title { font: 700 13px Inter, system-ui, sans-serif; fill: #f8fafc; }
-      .sub { font: 400 11px Inter, system-ui, sans-serif; fill: #94a3b8; }
-      .mono { font: 600 10px "JetBrains Mono", ui-monospace, monospace; fill: #cbd5e1; }
+      .bg { fill: #0f1115; }
+      .box { fill: #13161c; stroke: #27272a; stroke-width: 1; }
+      .box-hi { fill: #13161c; stroke: #52525b; stroke-width: 1.2; }
+      .step { font: 500 10px "JetBrains Mono", ui-monospace, monospace; fill: #71717a; }
+      .title { font: 600 13px Inter, system-ui, -apple-system, sans-serif; fill: #f4f4f5; }
+      .sub { font: 400 11px Inter, system-ui, -apple-system, sans-serif; fill: #9ca3af; }
+      .mono { font: 500 10.5px "JetBrains Mono", ui-monospace, monospace; fill: #a1a1aa; }
     </style>
   </defs>
 
-  <rect x="0.5" y="0.5" width="879" height="285" rx="12" class="bg"/>
-  <rect x="0.5" y="0.5" width="879" height="285" rx="12" class="border"/>
+  <rect width="880" height="264" class="bg"/>
 
-  <!-- Pipeline Row -->
-  <g transform="translate(24, 26)">
-    <rect width="184" height="118" rx="10" class="box"/>
-    <text x="14" y="22" class="tag">01 · INGESTION</text>
-    <text x="14" y="43" class="title">iNaturalist &amp; YFCC100M</text>
-    <text x="14" y="63" class="sub">• Cursor paging (id_above)</text>
-    <text x="14" y="79" class="sub">• Drops obscured / &gt;1 km GPS</text>
-    <text x="14" y="95" class="sub">• Resumable Parquet cache</text>
+  <!-- Pipeline Row (Sharp square architectural blocks) -->
+  <g transform="translate(24, 24)">
+    <rect width="186" height="114" class="box"/>
+    <text x="14" y="22" class="step">01 / INGESTION</text>
+    <text x="14" y="42" class="title">iNaturalist &amp; YFCC100M</text>
+    <text x="14" y="62" class="sub">Cursor paging (id_above)</text>
+    <text x="14" y="79" class="sub">Drops obscured / &gt;1 km GPS</text>
+    <text x="14" y="96" class="sub">Resumable Parquet cache</text>
   </g>
 
-  <line x1="208" y1="85" x2="238" y2="85" stroke="#22d3ee" stroke-width="1.8" marker-end="url(#arr-c)"/>
+  <line x1="210" y1="81" x2="238" y2="81" stroke="#71717a" stroke-width="1.4" marker-end="url(#arr)"/>
 
-  <g transform="translate(244, 26)">
-    <rect width="194" height="118" rx="10" class="box"/>
-    <text x="14" y="22" class="tag">02 · EQUAL-AREA HEXES</text>
-    <text x="14" y="43" class="title">EPSG:5070 + Dedupe</text>
-    <text x="14" y="63" class="sub">• WGS84 → Albers meters</text>
-    <text x="14" y="79" class="sub">• 1 km pointy-top hex grid</text>
-    <text x="14" y="95" class="sub">• 1 vote / photographer / hex</text>
+  <g transform="translate(244, 24)">
+    <rect width="194" height="114" class="box"/>
+    <text x="14" y="22" class="step">02 / PROJECTION</text>
+    <text x="14" y="42" class="title">EPSG:5070 + Dedupe</text>
+    <text x="14" y="62" class="sub">WGS84 → Albers meters</text>
+    <text x="14" y="79" class="sub">1 km pointy-top hex grid</text>
+    <text x="14" y="96" class="sub">1 vote / photographer / hex</text>
   </g>
 
-  <line x1="438" y1="85" x2="468" y2="85" stroke="#22d3ee" stroke-width="1.8" marker-end="url(#arr-c)"/>
+  <line x1="438" y1="81" x2="466" y2="81" stroke="#71717a" stroke-width="1.4" marker-end="url(#arr)"/>
 
-  <g transform="translate(474, 26)">
-    <rect width="198" height="118" rx="10" class="box-hi"/>
-    <text x="14" y="22" class="tag" fill="#67e8f9">03 · SPATIAL STATS</text>
-    <text x="14" y="43" class="title">Moran's I, Gi* &amp; Lift</text>
-    <text x="14" y="63" class="sub">• Share-normalized Moran's I</text>
-    <text x="14" y="79" class="sub">• Local Getis-Ord Gi* + BH-FDR</text>
-    <text x="14" y="95" class="sub">• Month &amp; hour temporal lift</text>
+  <g transform="translate(472, 24)">
+    <rect width="200" height="114" class="box-hi"/>
+    <text x="14" y="22" class="step" fill="#22d3ee">03 / SPATIAL STATS</text>
+    <text x="14" y="42" class="title">Moran's I, Gi* &amp; Lift</text>
+    <text x="14" y="62" class="sub">Share-normalized Moran's I</text>
+    <text x="14" y="79" class="sub">Local Getis-Ord Gi* + BH-FDR</text>
+    <text x="14" y="96" class="sub">Month &amp; hour temporal lift</text>
   </g>
 
-  <line x1="672" y1="85" x2="702" y2="85" stroke="#22d3ee" stroke-width="1.8" marker-end="url(#arr-c)"/>
+  <line x1="672" y1="81" x2="700" y2="81" stroke="#71717a" stroke-width="1.4" marker-end="url(#arr)"/>
 
-  <g transform="translate(708, 26)">
-    <rect width="148" height="118" rx="10" class="box"/>
-    <text x="14" y="22" class="tag">04 · EXPLORER</text>
-    <text x="14" y="43" class="title">deck.gl Map</text>
-    <text x="14" y="63" class="sub">• Log-scaled hex ramp</text>
-    <text x="14" y="79" class="sub">• Month &amp; group filters</text>
-    <text x="14" y="95" class="sub">• Shareable ?hex= URL</text>
+  <g transform="translate(706, 24)">
+    <rect width="150" height="114" class="box"/>
+    <text x="14" y="22" class="step">04 / EXPLORER</text>
+    <text x="14" y="42" class="title">deck.gl Map</text>
+    <text x="14" y="62" class="sub">Log-scaled hex ramp</text>
+    <text x="14" y="79" class="sub">Month &amp; group filters</text>
+    <text x="14" y="96" class="sub">Shareable ?hex= URL</text>
   </g>
 
-  <!-- Validation Band: Denver June 2025 -->
-  <line x1="24" y1="166" x2="856" y2="166" stroke="#1e293b" stroke-width="1"/>
-  <text x="24" y="188" class="tag" fill="#fbbf24">EMPIRICAL CHECK · DENVER METRO (JUNE 2025: 6,417 OBSERVATIONS · 954 UNIQUE OBSERVERS)</text>
+  <!-- Validation Band: Clean 3-column hairline table -->
+  <line x1="24" y1="160" x2="856" y2="160" stroke="#1f1f23" stroke-width="1"/>
+  <text x="24" y="181" class="step">DENVER METRO VALIDATION · JUNE 2025 (6,417 OBSERVATIONS · 954 OBSERVERS)</text>
 
-  <g transform="translate(24, 200)">
-    <rect width="268" height="62" rx="8" fill="#131926" stroke="#1e293b"/>
-    <circle cx="20" cy="24" r="5" fill="#f97316"/>
-    <text x="34" y="28" class="title" font-size="12">Black-tailed prairie dogs</text>
-    <text x="34" y="47" class="sub">★ Rocky Mountain Arsenal Refuge</text>
+  <g transform="translate(24, 194)">
+    <rect width="832" height="50" class="box"/>
+    <line x1="277" y1="0" x2="277" y2="50" stroke="#27272a" stroke-width="1"/>
+    <line x1="554" y1="0" x2="554" y2="50" stroke="#27272a" stroke-width="1"/>
 
-    <rect x="282" width="268" height="62" rx="8" fill="#131926" stroke="#1e293b"/>
-    <circle cx="302" cy="24" r="5" fill="#38bdf8"/>
-    <text x="316" y="28" class="title" font-size="12">Mallards &amp; waterfowl</text>
-    <text x="316" y="47" class="sub">★ South Platte River &amp; city lakes</text>
+    <text x="16" y="21" class="title" font-size="12">Black-tailed prairie dogs</text>
+    <text x="16" y="38" class="sub">Rocky Mountain Arsenal Refuge</text>
 
-    <rect x="564" width="268" height="62" rx="8" fill="#131926" stroke="#1e293b"/>
-    <circle cx="584" cy="24" r="5" fill="#34d399"/>
-    <text x="598" y="28" class="title" font-size="12">Pinewoods geranium</text>
-    <text x="598" y="47" class="sub">★ Western foothills corridor</text>
+    <text x="293" y="21" class="title" font-size="12">Mallards &amp; waterfowl</text>
+    <text x="293" y="38" class="sub">South Platte River &amp; city lakes</text>
+
+    <text x="570" y="21" class="title" font-size="12">Pinewoods geranium</text>
+    <text x="570" y="38" class="sub">Western foothills corridor</text>
   </g>
 </svg>

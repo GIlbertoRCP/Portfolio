@@ -1,47 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 356" width="880" height="356" role="img" aria-label="predictive-audit empirical findings and Monte Carlo calibration">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 296" width="880" height="296" role="img" aria-label="predictive-audit empirical findings and Monte Carlo calibration">
   <defs>
     <style>
-      .bg { fill: #0d1017; }
-      .border { fill: none; stroke: #1e293b; stroke-width: 1; }
-      .divider { stroke: #1e293b; stroke-width: 1; }
-      .grid { stroke: #182030; stroke-width: 1; }
-      .axis { stroke: #334155; stroke-width: 1; }
-      .title { font: 700 13.5px Inter, system-ui, -apple-system, sans-serif; fill: #f8fafc; }
-      .sub { font: 400 11px Inter, system-ui, -apple-system, sans-serif; fill: #94a3b8; }
-      .label { font: 400 11px Inter, system-ui, -apple-system, sans-serif; fill: #94a3b8; }
-      .label-b { font: 600 11px Inter, system-ui, -apple-system, sans-serif; fill: #e2e8f0; }
-      .tick { font: 400 10px "JetBrains Mono", ui-monospace, monospace; fill: #64748b; }
-      .val { font: 600 10.5px "JetBrains Mono", ui-monospace, monospace; fill: #e2e8f0; }
-      .pill-bg { fill: #131926; stroke: #1e293b; stroke-width: 1; }
-      .pill-txt { font: 600 10.5px "JetBrains Mono", ui-monospace, monospace; fill: #e2e8f0; }
+      .bg { fill: #0f1115; }
+      .divider { stroke: #1f1f23; stroke-width: 1; }
+      .grid { stroke: #1a1d24; stroke-width: 1; }
+      .axis { stroke: #333842; stroke-width: 1; }
+      .title { font: 600 13px Inter, system-ui, -apple-system, sans-serif; fill: #f4f4f5; }
+      .sub { font: 400 11px Inter, system-ui, -apple-system, sans-serif; fill: #8b92a1; }
+      .label { font: 400 11px Inter, system-ui, -apple-system, sans-serif; fill: #9ca3af; }
+      .label-b { font: 600 11px Inter, system-ui, -apple-system, sans-serif; fill: #e4e4e7; }
+      .tick { font: 400 10px "JetBrains Mono", ui-monospace, monospace; fill: #71717a; }
+      .val { font: 600 10.5px "JetBrains Mono", ui-monospace, monospace; fill: #e4e4e7; }
     </style>
   </defs>
 
-  <rect x="0.5" y="0.5" width="879" height="355" rx="12" class="bg"/>
-  <rect x="0.5" y="0.5" width="879" height="355" rx="12" class="border"/>
-
-  <!-- Top KPI Strip -->
-  <g transform="translate(24, 18)">
-    <rect x="0" y="0" width="202" height="28" rx="6" fill="#2b1216" stroke="#7f1d1d" stroke-width="1"/>
-    <text x="101" y="18" text-anchor="middle" class="pill-txt" fill="#f87171">5 of 6 published models FAIL</text>
-
-    <rect x="212" y="0" width="212" height="28" rx="6" class="pill-bg"/>
-    <text x="318" y="18" text-anchor="middle" class="pill-txt" fill="#fbbf24">28×–100× faster CBB engine</text>
-
-    <rect x="434" y="0" width="198" height="28" rx="6" class="pill-bg"/>
-    <text x="533" y="18" text-anchor="middle" class="pill-txt" fill="#38bdf8">5.4×–6.2× lower null FPR</text>
-
-    <rect x="642" y="0" width="190" height="28" rx="6" class="pill-bg"/>
-    <text x="737" y="18" text-anchor="middle" class="pill-txt" fill="#34d399">93.7% test coverage</text>
-  </g>
-
-  <line x1="24" y1="60" x2="856" y2="60" class="divider"/>
-  <line x1="440" y1="74" x2="440" y2="336" class="divider"/>
+  <rect width="880" height="296" class="bg"/>
+  <line x1="440" y1="22" x2="440" y2="274" class="divider"/>
 
   <!-- LEFT PANEL: Case 04 (IEEE ICC 2021) Replay Loop RMSE -->
-  <g transform="translate(24, 84)">
+  <g transform="translate(24, 28)">
     <text x="0" y="12" class="title">Case 04 (IEEE ICC 2021): Test RMSE on OD 52</text>
-    <text x="0" y="28" class="sub">Lower is better · FFT detects 339-min tcpreplay loop from train only</text>
+    <text x="0" y="28" class="sub">Lower is better · FFT detects 339-min replay loop from train only</text>
 
     <line x1="145" y1="48" x2="145" y2="224" class="axis"/>
     <line x1="202.5" y1="48" x2="202.5" y2="224" class="grid"/>
@@ -56,37 +35,36 @@
     <text x="375" y="242" text-anchor="middle" class="tick">0.12</text>
 
     <text x="137" y="72" text-anchor="end" class="label-b">One loop ago (339m)</text>
-    <rect x="145" y="59" width="67" height="19" rx="4" fill="#f59e0b"/>
+    <rect x="145" y="59" width="67" height="18" fill="#f59e0b"/>
     <text x="220" y="72" class="val" fill="#fbbf24">0.035</text>
 
     <text x="137" y="108" text-anchor="end" class="label-b">BiLSTM (paper best)</text>
-    <rect x="145" y="95" width="163" height="19" rx="4" fill="#3b82f6"/>
-    <text x="315" y="108" class="val" fill="#93c5fd">0.085 (2.4×)</text>
+    <rect x="145" y="95" width="163" height="18" fill="#52525b"/>
+    <text x="315" y="108" class="val">0.085 (2.4×)</text>
 
     <text x="137" y="144" text-anchor="end" class="label">GRU</text>
-    <rect x="145" y="131" width="176" height="19" rx="4" fill="#3b82f6" opacity="0.72"/>
+    <rect x="145" y="131" width="176" height="18" fill="#3f3f46"/>
     <text x="328" y="144" class="val">0.092</text>
 
     <text x="137" y="180" text-anchor="end" class="label">Vanilla LSTM</text>
-    <rect x="145" y="167" width="182" height="19" rx="4" fill="#3b82f6" opacity="0.52"/>
+    <rect x="145" y="167" width="182" height="18" fill="#3f3f46" opacity="0.8"/>
     <text x="334" y="180" class="val">0.095</text>
 
     <text x="137" y="214" text-anchor="end" class="label">Persistence (lag 1)</text>
-    <rect x="145" y="201" width="218" height="19" rx="4" fill="#f59e0b" opacity="0.45"/>
+    <rect x="145" y="201" width="218" height="18" fill="#27272a"/>
     <text x="369" y="214" class="val">0.114</text>
   </g>
 
   <!-- RIGHT PANEL: Monte Carlo Null FPR Calibration -->
-  <g transform="translate(464, 84)">
+  <g transform="translate(464, 28)">
     <text x="0" y="12" class="title">Null False-Positive Rate vs. Autocorrelation φ</text>
     <text x="0" y="28" class="sub">400 Monte Carlo AR(1) trials under H₀ (nominal α = 5%)</text>
 
-    <!-- Legend -->
-    <line x1="0" y1="45" x2="14" y2="45" stroke="#f87171" stroke-width="2.5"/>
+    <line x1="0" y1="45" x2="14" y2="45" stroke="#ef4444" stroke-width="2"/>
     <text x="19" y="49" class="sub">i.i.d. bootstrap</text>
-    <line x1="112" y1="45" x2="126" y2="45" stroke="#38bdf8" stroke-width="2.5"/>
+    <line x1="112" y1="45" x2="126" y2="45" stroke="#f59e0b" stroke-width="2"/>
     <text x="131" y="49" class="sub">Politis–White CBB (--block auto)</text>
-    <line x1="312" y1="45" x2="326" y2="45" stroke="#34d399" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <line x1="312" y1="45" x2="326" y2="45" stroke="#52525b" stroke-width="1.5" stroke-dasharray="4 3"/>
     <text x="331" y="49" class="sub">5% target</text>
 
     <line x1="40" y1="64" x2="380" y2="64" class="grid"/>
@@ -95,8 +73,7 @@
     <line x1="40" y1="184" x2="380" y2="184" class="grid"/>
     <line x1="40" y1="224" x2="380" y2="224" class="axis"/>
 
-    <!-- Nominal 5% dashed line: y = 224 - 0.05*160 = 216 -->
-    <line x1="40" y1="216" x2="380" y2="216" stroke="#34d399" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <line x1="40" y1="216" x2="380" y2="216" stroke="#52525b" stroke-width="1.3" stroke-dasharray="4 3"/>
 
     <text x="34" y="68" text-anchor="end" class="tick">100%</text>
     <text x="34" y="108" text-anchor="end" class="tick">75%</text>
@@ -110,26 +87,24 @@
     <text x="295" y="242" text-anchor="middle" class="tick">0.95</text>
     <text x="380" y="242" text-anchor="middle" class="tick">0.98</text>
 
-    <!-- i.i.d. FPR: 5.5%, 47.5%, 66.5%, 77.25%, 86.25% -> y = 224 - fpr*160 -->
-    <polyline fill="none" stroke="#f87171" stroke-width="2.5" stroke-linejoin="round"
+    <polyline fill="none" stroke="#ef4444" stroke-width="2.2" stroke-linejoin="round"
               points="40,215.2 125,148.0 210,117.6 295,100.4 380,86.0"/>
-    <circle cx="40" cy="215.2" r="3.5" fill="#f87171"/>
-    <circle cx="125" cy="148.0" r="3.5" fill="#f87171"/>
-    <circle cx="210" cy="117.6" r="3.5" fill="#f87171"/>
-    <circle cx="295" cy="100.4" r="3.5" fill="#f87171"/>
-    <circle cx="380" cy="86.0" r="3.5" fill="#f87171"/>
+    <circle cx="40" cy="215.2" r="3" fill="#ef4444"/>
+    <circle cx="125" cy="148.0" r="3" fill="#ef4444"/>
+    <circle cx="210" cy="117.6" r="3" fill="#ef4444"/>
+    <circle cx="295" cy="100.4" r="3" fill="#ef4444"/>
+    <circle cx="380" cy="86.0" r="3" fill="#ef4444"/>
     <text x="295" y="90" text-anchor="middle" class="val" fill="#f87171">77.2%</text>
     <text x="374" y="76" text-anchor="end" class="val" fill="#f87171">86.2%</text>
 
-    <!-- Politis-White CBB FPR: 6.0%, 8.0%, 10.75%, 14.25%, 23.0% -> y = 224 - fpr*160 -->
-    <polyline fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linejoin="round"
+    <polyline fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linejoin="round"
               points="40,214.4 125,211.2 210,206.8 295,201.2 380,187.2"/>
-    <circle cx="40" cy="214.4" r="3.5" fill="#38bdf8"/>
-    <circle cx="125" cy="211.2" r="3.5" fill="#38bdf8"/>
-    <circle cx="210" cy="206.8" r="3.5" fill="#38bdf8"/>
-    <circle cx="295" cy="201.2" r="3.5" fill="#38bdf8"/>
-    <circle cx="380" cy="187.2" r="3.5" fill="#38bdf8"/>
-    <text x="295" y="191" text-anchor="middle" class="val" fill="#38bdf8">14.2%</text>
-    <text x="374" y="177" text-anchor="end" class="val" fill="#38bdf8">23.0%</text>
+    <circle cx="40" cy="214.4" r="3" fill="#f59e0b"/>
+    <circle cx="125" cy="211.2" r="3" fill="#f59e0b"/>
+    <circle cx="210" cy="206.8" r="3" fill="#f59e0b"/>
+    <circle cx="295" cy="201.2" r="3" fill="#f59e0b"/>
+    <circle cx="380" cy="187.2" r="3" fill="#f59e0b"/>
+    <text x="295" y="191" text-anchor="middle" class="val" fill="#fbbf24">14.2%</text>
+    <text x="374" y="177" text-anchor="end" class="val" fill="#fbbf24">23.0%</text>
   </g>
 </svg>

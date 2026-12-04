@@ -7,14 +7,10 @@ description: 'Compiles a spacetime metric into CUDA and WebGPU ray tracers, rend
 <div class="max-w-4xl mx-auto py-12 px-6">
   
   {/* Project Header */}
-  <header class="mb-12 border-b border-slate-900 pb-8 relative">
-    <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 blur-3xl pointer-events-none rounded-full"></div>
-    <div class="flex flex-wrap gap-2 mb-4">
-      <span class="px-2.5 py-1 bg-blue-950/80 border border-blue-500/20 rounded-full text-xs font-semibold text-blue-400">GPU Computing</span>
-      <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-full text-xs font-semibold text-slate-400 font-mono">CUDA C++ / NVRTC</span>
-      <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-full text-xs font-semibold text-slate-400 font-mono">WebGPU / WGSL</span>
-      <span class="px-2.5 py-1 bg-slate-900 border border-slate-800 rounded-full text-xs font-semibold text-slate-400 font-mono">TypeScript compiler</span>
-    </div>
+  <header class="mb-12 border-b border-slate-900 pb-8">
+    <p class="text-xs font-mono uppercase tracking-widest text-slate-500 mb-3">
+      GPU computing · CUDA C++ / NVRTC · WebGPU / WGSL · TypeScript compiler
+    </p>
     <h1 class="text-4xl sm:text-5xl font-display font-extrabold text-white mb-4 leading-tight">
       Raymarcher: Light in Curved Spacetime
     </h1>
@@ -91,7 +87,10 @@ horizon r < 2*M*1.01`}</pre>
         <li class="flex items-start gap-3"><span class="text-blue-500 mt-1">✓</span><div><strong class="text-white">Emit</strong> straight-line WGSL for the WebGPU tracer, JavaScript in double precision for the CPU cross-check, and C++ headers for the CUDA renderer.</div></li>
       </ul>
       <p>
-        Rays follow Hamilton's equations, which need only the metric and its first derivatives. Disk colours come from the exact redshift for gas on circular orbits. The playground also has a worksheet that compiles your own metric as you type.
+        Rays follow Hamilton's equations, which need only the metric and its first derivatives. Disk colours come from the exact redshift for gas on circular orbits. The catalog also includes an <strong>Ellis–Bronnikov traversable wormhole</strong> (a 10-line metric file whose <code>exit</code> statements map throat-crossing rays to a second universe's sky, verified against exact elliptic-integral deflection to &lt; 10⁻⁷), and the playground worksheet compiles custom metrics as you type.
+      </p>
+      <p>
+        <strong>Differentiable inverse rendering:</strong> the compiler also emits forward-mode automatic differentiation (symbolic JVPs and dual-number geodesic integration in JS and CUDA) through Hamilton's equations and disk crossings. An in-browser Levenberg–Marquardt solver recovers Kerr spin <em>a</em> and inclination <em>i</em> from a beam-convolved target image (|Δa| &lt; 10⁻³, |Δi| &lt; 0.05°, loss drop &gt; 10⁶×), alongside an EHT 2017 M87 interferometric inference stack.
       </p>
     </div>
 

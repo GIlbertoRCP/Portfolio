@@ -13,6 +13,9 @@ const description =
   fm.description ??
   'Portfolio of Gilberto Romero-Cano, a Computer Science student at CU Denver working on GPU computing, ML evaluation, and data systems.';
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const pathname = Astro.url.pathname;
+const isProjectPage = pathname.includes('/projects/');
+const isAboutPage = pathname.includes('/about');
 ---
 
 <html lang="en" class="scroll-smooth">
@@ -38,28 +41,54 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   </head>
-  <body class="bg-[#0c0d12] text-slate-300 font-sans antialiased selection:bg-blue-500/20 flex flex-col min-h-screen relative overflow-x-hidden">
+  <body class="bg-[#0c0d12] text-slate-300 font-sans antialiased selection:bg-slate-700/60 selection:text-white flex flex-col min-h-screen relative overflow-x-hidden">
     
-    <!-- Sticky Technical Drawing Title Block Nav -->
-    <nav class="border-b border-slate-850 bg-slate-950 sticky top-0 z-50 select-none">
-      <div class="max-w-5xl mx-auto grid grid-cols-3 border-x border-slate-850 text-xs font-mono items-stretch">
-        <!-- Logo / Designer Identifier -->
-        <div class="col-span-2 border-r border-slate-850 p-4 flex items-center">
-          <a href="/Portfolio/" class="text-white font-display font-extrabold text-sm tracking-wider hover:text-blue-400 transition flex items-center gap-2">
-            G. ROMERO-CANO <span class="w-1.5 h-1.5 bg-blue-500 rounded-none inline-block"></span>
+    <!-- Sticky Navigation -->
+    <nav class="border-b border-slate-850 bg-[#0c0d12]/85 backdrop-blur-md sticky top-0 z-50 select-none relative">
+      <div class="max-w-5xl mx-auto flex items-stretch justify-between border-x border-slate-850 text-xs font-mono">
+        <!-- Logo / Identifier -->
+        <div class="px-4 py-3.5 flex items-center">
+          <a href="/Portfolio/" class="text-white font-display font-extrabold text-sm tracking-wider hover:text-slate-300 transition">
+            G. ROMERO-CANO
           </a>
         </div>
         
-        <!-- Navigation Links -->
-        <div class="col-span-1 flex items-stretch divide-x divide-slate-850 border-l border-slate-850 sm:border-l-0">
-          <a href="/Portfolio/#projects" class="flex-1 flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-900 transition font-bold py-2">
+        <!-- Navigation Links + ⌘K Trigger -->
+        <div class="flex items-stretch divide-x divide-slate-850 border-l border-slate-850">
+          <a
+            href="/Portfolio/#projects"
+            class={`px-4 sm:px-5 flex items-center justify-center transition font-bold py-2 ${
+              isProjectPage ? 'text-white bg-slate-900/70' : 'text-slate-400 hover:text-white hover:bg-slate-900/50'
+            }`}
+          >
             PROJECTS
           </a>
-          <a href="/Portfolio/about" class="flex-1 flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-900 transition font-bold py-2">
+          <a
+            href="/Portfolio/about"
+            class={`px-4 sm:px-5 flex items-center justify-center transition font-bold py-2 ${
+              isAboutPage ? 'text-white bg-slate-900/70' : 'text-slate-400 hover:text-white hover:bg-slate-900/50'
+            }`}
+          >
             ABOUT
           </a>
+          <button
+            id="cmdk-open-btn"
+            type="button"
+            class="px-3.5 sm:px-4 flex items-center gap-1.5 text-slate-500 hover:text-white hover:bg-slate-900/50 transition"
+            aria-label="Open quick jump command palette"
+            title="Quick jump (⌘K)"
+          >
+            <kbd class="px-1.5 py-0.5 text-[10px] bg-slate-900 border border-slate-800 text-slate-400 font-mono">⌘K</kbd>
+          </button>
         </div>
       </div>
+
+      {/* Subtle Case Study Reading Progress Bar */}
+      {isProjectPage && (
+        <div aria-hidden="true" class="absolute bottom-0 left-0 right-0 h-[1.5px] bg-transparent overflow-hidden">
+          <div id="reading-progress" class="h-full w-0 bg-slate-400/70 transition-[width] duration-75 ease-out"></div>
+        </div>
+      )}
     </nav>
 
     <!-- Main Content Area -->
@@ -67,40 +96,308 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <slot /> 
     </div>
 
-    <!-- Technical Footer -->
-    <footer class="border-t border-slate-850 bg-slate-950/60 py-8 mt-24">
+    <!-- Footer -->
+    <footer class="border-t border-slate-850 bg-slate-950/50 py-8 mt-24">
       <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono text-slate-500">
-        <div class="flex items-center gap-2">
-          <span>&copy; {new Date().getFullYear()} GILBERTO ROMERO-CANO</span>
-        </div>
-        <div class="flex gap-4">
+        <div>&copy; {new Date().getFullYear()} GILBERTO ROMERO-CANO</div>
+        <div class="flex flex-wrap items-center gap-4">
           <a href="https://github.com/GIlbertoRCP" target="_blank" rel="noopener noreferrer" class="hover:text-white transition uppercase">GITHUB</a>
-          <span class="text-slate-750">•</span>
+          <span class="text-slate-800">/</span>
+          <a href="https://linkedin.com/in/gromerocano/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition uppercase">LINKEDIN</a>
+          <span class="text-slate-800">/</span>
+          <a href="/Portfolio/GilbertoRomero-Cano_Resume.pdf" target="_blank" rel="noopener" class="hover:text-white transition uppercase">RESUME</a>
+          <span class="text-slate-800">/</span>
           <a href="/Portfolio/about" class="hover:text-white transition uppercase">ABOUT</a>
         </div>
       </div>
     </footer>
 
+    <!-- Zero-Dependency ⌘K Command Palette Modal -->
+    <div
+      id="cmdk-backdrop"
+      class="fixed inset-0 z-[100] hidden items-start justify-center pt-[14vh] px-4 bg-black/75 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Quick jump command palette"
+    >
+      <div class="w-full max-w-lg bg-[#0f1115] border border-slate-800 shadow-2xl overflow-hidden font-mono">
+        <div class="flex items-center gap-2.5 px-4 py-3 border-b border-slate-850 bg-slate-950">
+          <span class="text-slate-500 text-xs">/</span>
+          <input
+            id="cmdk-input"
+            type="text"
+            placeholder="Jump to project, resume, or page..."
+            autocomplete="off"
+            class="w-full bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none font-sans"
+          />
+          <kbd class="px-1.5 py-0.5 text-[10px] bg-slate-900 border border-slate-800 text-slate-400 shrink-0">ESC</kbd>
+        </div>
+        <ul id="cmdk-list" class="max-h-80 overflow-y-auto divide-y divide-slate-900/80 py-1 text-xs"></ul>
+        <div class="px-4 py-2 border-t border-slate-850 bg-slate-950 flex items-center justify-between text-[10px] text-slate-500">
+          <span>↑↓ navigate · ↵ open</span>
+          <span>⌘K / Ctrl+K</span>
+        </div>
+      </div>
+    </div>
+
     <!-- Client-Side Assistant Chat -->
     <ChatWidget client:load /> 
+
+    <!-- Progressive Enhancements (Subtle Sheen, Scroll Reveal, Progress Bar, ⌘K, Copy Email) -->
+    <script is:inline>
+      (() => {
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // 1. Subtle neutral cursor sheen on [data-spotlight] cards
+        if (!reducedMotion) {
+          document.querySelectorAll('[data-spotlight]').forEach((card) => {
+            card.addEventListener('pointermove', (e) => {
+              const rect = card.getBoundingClientRect();
+              card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+              card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+            });
+          });
+        }
+
+        // 2. Quiet scroll-reveal for .reveal elements
+        const revealEls = document.querySelectorAll('.reveal');
+        if (revealEls.length > 0) {
+          if (reducedMotion || !('IntersectionObserver' in window)) {
+            revealEls.forEach((el) => el.classList.add('is-visible'));
+          } else {
+            const io = new IntersectionObserver(
+              (entries) => {
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    io.unobserve(entry.target);
+                  }
+                });
+              },
+              { threshold: 0.06, rootMargin: '0px 0px -16px 0px' }
+            );
+            revealEls.forEach((el) => io.observe(el));
+          }
+        }
+
+        // 3. Case-study reading progress bar
+        const progressBar = document.getElementById('reading-progress');
+        if (progressBar) {
+          const updateProgress = () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+            progressBar.style.width = `${pct}%`;
+          };
+          window.addEventListener('scroll', updateProgress, { passive: true });
+          updateProgress();
+        }
+
+        // 4. One-click copy email buttons ([data-copy-email])
+        document.querySelectorAll('[data-copy-email]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const email = btn.getAttribute('data-copy-email') || 'gilbertorcp712@gmail.com';
+            const label = btn.querySelector('[data-copy-label]');
+            try {
+              await navigator.clipboard.writeText(email);
+              if (label) {
+                const orig = label.textContent;
+                label.textContent = 'Copied';
+                btn.classList.add('text-white');
+                setTimeout(() => {
+                  label.textContent = orig;
+                  btn.classList.remove('text-white');
+                }, 1500);
+              }
+            } catch {
+              window.location.href = `mailto:${email}`;
+            }
+          });
+        });
+
+        // 5. Zero-dependency ⌘K Command Palette
+        const ITEMS = [
+          { title: 'Raymarcher: GPU Ray Tracer for Curved Spacetime', group: 'Featured', href: '/Portfolio/projects/raymarcher', keywords: 'cuda webgpu black hole kerr compiler' },
+          { title: 'predictive-audit: Does Your Forecast Beat Persistence?', group: 'Featured', href: '/Portfolio/projects/predictive-audit', keywords: 'bootstrap baseline time series ml eval' },
+          { title: 'F1 Winner Oracle', group: 'Featured', href: '/Portfolio/projects/f1-oracle', keywords: 'formula 1 calibration logit hash chain' },
+          { title: 'Spatial Pipeline: Wildlife Photo Hotspot Engine', group: 'Featured', href: '/Portfolio/projects/spatial-pipeline', keywords: 'inaturalist hex moran getis ord gi deckgl' },
+          { title: 'WhispNotes (macOS Native App)', group: 'Project', href: '/Portfolio/projects/whisp-notes', keywords: 'swift swiftui whisper gemma dmg' },
+          { title: 'Humanoid Locomotion with Deep RL', group: 'Project', href: '/Portfolio/projects/motor-control-locomotion', keywords: 'mujoco ppo rl lidar' },
+          { title: 'Predictive SDN Telemetry', group: 'Project', href: '/Portfolio/projects/predictive-sdn', keywords: 'kafka mininet lstm dqn onnx' },
+          { title: 'Wireless EOD Rover', group: 'Project', href: '/Portfolio/projects/bomb-squad-robot', keywords: 'esp32 esp-now embedded hardware' },
+          { title: 'Literature Companion (Local RAG)', group: 'Project', href: '/Portfolio/projects/literature-companion', keywords: 'tauri fastapi chromadb bm25 rrf' },
+          { title: 'Movie Match (Multiplayer Game)', group: 'Project', href: '/Portfolio/projects/movie-matcher', keywords: 'react socket.io node game' },
+          { title: 'Resume (PDF)', group: 'Action', href: '/Portfolio/GilbertoRomero-Cano_Resume.pdf', external: true, keywords: 'cv pdf hire' },
+          { title: 'Copy email (gilbertorcp712@gmail.com)', group: 'Action', action: 'copy-email', keywords: 'contact mail' },
+          { title: 'About & Certifications', group: 'Page', href: '/Portfolio/about', keywords: 'nvidia dli education cu denver' },
+          { title: 'Home', group: 'Page', href: '/Portfolio/', keywords: 'index top' },
+          { title: 'GitHub', group: 'Link', href: 'https://github.com/GIlbertoRCP', external: true, keywords: 'code repos' },
+          { title: 'LinkedIn', group: 'Link', href: 'https://linkedin.com/in/gromerocano/', external: true, keywords: 'social profile' },
+        ];
+
+        const backdrop = document.getElementById('cmdk-backdrop');
+        const input = document.getElementById('cmdk-input');
+        const list = document.getElementById('cmdk-list');
+        const openBtn = document.getElementById('cmdk-open-btn');
+        if (!backdrop || !input || !list) return;
+
+        let filtered = ITEMS;
+        let activeIdx = 0;
+
+        const closePalette = () => {
+          backdrop.classList.add('hidden');
+          backdrop.classList.remove('flex');
+        };
+
+        const runItem = (item) => {
+          closePalette();
+          if (item.action === 'copy-email') {
+            navigator.clipboard?.writeText('gilbertorcp712@gmail.com').catch(() => {});
+            return;
+          }
+          if (item.external) {
+            window.open(item.href, '_blank', 'noopener,noreferrer');
+          } else {
+            window.location.href = item.href;
+          }
+        };
+
+        const renderList = () => {
+          list.innerHTML = '';
+          if (filtered.length === 0) {
+            const li = document.createElement('li');
+            li.className = 'px-4 py-6 text-center text-slate-500';
+            li.textContent = 'No matching results.';
+            list.appendChild(li);
+            return;
+          }
+          filtered.forEach((item, idx) => {
+            const li = document.createElement('li');
+            const isActive = idx === activeIdx;
+            li.className = `px-4 py-2.5 flex items-center justify-between gap-3 cursor-pointer transition ${
+              isActive ? 'bg-slate-800/70 text-white' : 'text-slate-300 hover:bg-slate-900/70'
+            }`;
+            li.innerHTML = `
+              <span class="truncate font-sans text-sm ${isActive ? 'text-white font-medium' : ''}">${item.title}</span>
+              <span class="text-[10px] uppercase tracking-wider text-slate-500 shrink-0">${item.group}</span>
+            `;
+            li.addEventListener('mouseenter', () => {
+              activeIdx = idx;
+              renderList();
+            });
+            li.addEventListener('click', () => runItem(item));
+            list.appendChild(li);
+          });
+        };
+
+        const openPalette = () => {
+          backdrop.classList.remove('hidden');
+          backdrop.classList.add('flex');
+          input.value = '';
+          filtered = ITEMS;
+          activeIdx = 0;
+          renderList();
+          setTimeout(() => input.focus(), 10);
+        };
+
+        openBtn?.addEventListener('click', openPalette);
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) closePalette();
+        });
+
+        input.addEventListener('input', () => {
+          const q = input.value.toLowerCase().trim();
+          filtered = q
+            ? ITEMS.filter((it) => `${it.title} ${it.group} ${it.keywords}`.toLowerCase().includes(q))
+            : ITEMS;
+          activeIdx = 0;
+          renderList();
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            if (backdrop.classList.contains('hidden')) openPalette();
+            else closePalette();
+            return;
+          }
+          if (backdrop.classList.contains('hidden')) return;
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            closePalette();
+          } else if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            activeIdx = filtered.length ? (activeIdx + 1) % filtered.length : 0;
+            renderList();
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            activeIdx = filtered.length ? (activeIdx - 1 + filtered.length) % filtered.length : 0;
+            renderList();
+          } else if (e.key === 'Enter' && filtered[activeIdx]) {
+            e.preventDefault();
+            runItem(filtered[activeIdx]);
+          }
+        });
+      })();
+    </script>
 
   </body>
 </html>
 
 <style is:global>
-  /* Custom scrollbar and base style updates */
+  /* Restrained neutral cursor sheen on interactive cards */
+  [data-spotlight] {
+    position: relative;
+  }
+  [data-spotlight]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 220ms ease;
+    background: radial-gradient(
+      380px circle at var(--mouse-x, 50%) var(--mouse-y, 0%),
+      rgba(255, 255, 255, 0.035),
+      transparent 65%
+    );
+    z-index: 1;
+  }
+  [data-spotlight]:hover::before {
+    opacity: 1;
+  }
+
+  /* Quiet section reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 260ms ease-out, transform 260ms ease-out;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
+  /* Custom scrollbar */
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #09090b; /* zinc-950 */
+    background: #09090b;
   }
   ::-webkit-scrollbar-thumb {
-    background: #27272a; /* zinc-800 */
-    border-radius: 0px; /* Sharp technical edge */
+    background: #27272a;
+    border-radius: 0px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #3f3f46; /* zinc-700 */
+    background: #3f3f46;
   }
 </style>

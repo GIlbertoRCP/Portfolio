@@ -107,7 +107,7 @@ export default function SdnTelemetryDemo() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-850 pb-4">
         <div>
           <h4 className="text-sm font-bold text-white uppercase tracking-wider">
-            [SYS_UNIT // SDN_SELF_HEALING_CONSOLE]
+            SDN Telemetry Simulator
           </h4>
           <p className="text-[10px] text-slate-500 mt-1">Simulates event-driven Kafka queuing & predictive traffic rerouting.</p>
         </div>
@@ -238,7 +238,7 @@ export default function SdnTelemetryDemo() {
 
       {/* Visual Network Path Map */}
       <div className="bg-slate-950 border border-slate-850 p-4 flex flex-col items-center justify-center space-y-4">
-        <span className="text-[10px] font-bold text-slate-400 self-start uppercase">// ACTIVE CONTROLLER PATH TOPOLOGY</span>
+        <span className="text-[10px] font-bold text-slate-500 self-start uppercase tracking-wider">Active controller path topology</span>
         
         <div className="flex items-center justify-between w-full max-w-lg relative py-6">
           

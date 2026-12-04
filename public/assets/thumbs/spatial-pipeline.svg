@@ -1,126 +1,110 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Spatial Pipeline wildlife photo hotspot map thumbnail for Denver Metro">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Spatial Pipeline equal-area hexagonal hotspot map for Denver Metro">
   <defs>
-    <radialGradient id="glow1" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#f97316" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glow2" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
-    </radialGradient>
-    <polygon id="hex" points="0,-19 16.5,-9.5 16.5,9.5 0,19 -16.5,9.5 -16.5,-9.5"/>
+    <polygon id="hex" points="0,-18 15.6,-9 15.6,9 0,18 -15.6,9 -15.6,-9"/>
     <style>
-      .bg { fill: #0b0f17; }
-      .hex-dim { fill: #141c28; stroke: #1e293b; stroke-width: 1; opacity: 0.7; }
-      .hex-sage { fill: #284b44; stroke: #3b6b60; stroke-width: 1; opacity: 0.8; }
-      .hex-warm { fill: #9a5a26; stroke: #d97706; stroke-width: 1.2; opacity: 0.9; }
-      .hex-hot { fill: #ea580c; stroke: #fdba74; stroke-width: 1.8; }
-      .hex-river { fill: #0e7490; stroke: #67e8f9; stroke-width: 1.4; }
-      .hex-foot { fill: #15803d; stroke: #86efac; stroke-width: 1.4; }
-      .lbl { font: 700 11px Inter, system-ui, sans-serif; fill: #f8fafc; }
-      .sub { font: 500 10px "JetBrains Mono", ui-monospace, monospace; fill: #94a3b8; }
+      .bg { fill: #0f1115; }
+      .hex-dim { fill: #161920; stroke: #232730; stroke-width: 1; }
+      .hex-sage { fill: #25403c; stroke: #31544f; stroke-width: 1; }
+      .hex-warm { fill: #8a5223; stroke: #a8642a; stroke-width: 1; }
+      .hex-hot { fill: #d95d1e; stroke: #f28c4b; stroke-width: 1.2; }
+      .hex-river { fill: #155e75; stroke: #2287a3; stroke-width: 1; }
+      .hex-foot { fill: #1c5c39; stroke: #298051; stroke-width: 1; }
+      .title { font: 600 15px Inter, system-ui, -apple-system, sans-serif; fill: #f4f4f5; }
+      .sub { font: 400 11px Inter, system-ui, -apple-system, sans-serif; fill: #8b92a1; }
+      .lbl { font: 600 11px Inter, system-ui, -apple-system, sans-serif; fill: #e4e4e7; }
+      .mono { font: 400 10px "JetBrains Mono", ui-monospace, monospace; fill: #71717a; }
     </style>
   </defs>
 
   <rect width="640" height="360" class="bg"/>
-  <rect x="0" y="0" width="640" height="3" fill="#22d3ee"/>
 
-  <!-- Soft glows behind hotspot clusters -->
-  <circle cx="445" cy="140" r="95" fill="url(#glow1)"/>
-  <circle cx="305" cy="215" r="85" fill="url(#glow2)"/>
+  <!-- Editorial Header -->
+  <g transform="translate(32, 34)">
+    <text x="0" y="0" class="title">Denver Metro Wildlife Hotspots (EPSG:5070)</text>
+    <text x="0" y="18" class="sub">June 2025 · 6,417 iNaturalist observations · 954 unique observers · Getis-Ord Gi* (FDR α = 0.05)</text>
+  </g>
 
-  <!-- Pointy-top hex field (equal-area EPSG:5070 representation) -->
-  <g transform="translate(80, 108)">
+  <!-- Pointy-top hex field -->
+  <g transform="translate(88, 108)">
     <!-- Row 0 -->
     <use href="#hex" x="0" y="0" class="hex-dim"/>
-    <use href="#hex" x="35" y="0" class="hex-foot"/>
-    <use href="#hex" x="70" y="0" class="hex-sage"/>
-    <use href="#hex" x="105" y="0" class="hex-dim"/>
-    <use href="#hex" x="175" y="0" class="hex-dim"/>
-    <use href="#hex" x="245" y="0" class="hex-sage"/>
-    <use href="#hex" x="315" y="0" class="hex-warm"/>
-    <use href="#hex" x="350" y="0" class="hex-hot"/>
-    <use href="#hex" x="385" y="0" class="hex-hot"/>
-    <use href="#hex" x="420" y="0" class="hex-warm"/>
-    <use href="#hex" x="455" y="0" class="hex-dim"/>
+    <use href="#hex" x="33" y="0" class="hex-foot"/>
+    <use href="#hex" x="66" y="0" class="hex-sage"/>
+    <use href="#hex" x="99" y="0" class="hex-dim"/>
+    <use href="#hex" x="165" y="0" class="hex-dim"/>
+    <use href="#hex" x="231" y="0" class="hex-sage"/>
+    <use href="#hex" x="297" y="0" class="hex-warm"/>
+    <use href="#hex" x="330" y="0" class="hex-hot"/>
+    <use href="#hex" x="363" y="0" class="hex-hot"/>
+    <use href="#hex" x="396" y="0" class="hex-warm"/>
+    <use href="#hex" x="429" y="0" class="hex-dim"/>
 
     <!-- Row 1 -->
-    <use href="#hex" x="17.5" y="30" class="hex-foot"/>
-    <use href="#hex" x="52.5" y="30" class="hex-foot"/>
-    <use href="#hex" x="87.5" y="30" class="hex-sage"/>
-    <use href="#hex" x="157.5" y="30" class="hex-dim"/>
-    <use href="#hex" x="192.5" y="30" class="hex-sage"/>
-    <use href="#hex" x="227.5" y="30" class="hex-river"/>
-    <use href="#hex" x="262.5" y="30" class="hex-sage"/>
-    <use href="#hex" x="332.5" y="30" class="hex-hot"/>
-    <use href="#hex" x="367.5" y="30" class="hex-hot"/>
-    <use href="#hex" x="402.5" y="30" class="hex-warm"/>
-    <use href="#hex" x="437.5" y="30" class="hex-sage"/>
+    <use href="#hex" x="16.5" y="28.5" class="hex-foot"/>
+    <use href="#hex" x="49.5" y="28.5" class="hex-foot"/>
+    <use href="#hex" x="82.5" y="28.5" class="hex-sage"/>
+    <use href="#hex" x="148.5" y="28.5" class="hex-dim"/>
+    <use href="#hex" x="181.5" y="28.5" class="hex-sage"/>
+    <use href="#hex" x="214.5" y="28.5" class="hex-river"/>
+    <use href="#hex" x="247.5" y="28.5" class="hex-sage"/>
+    <use href="#hex" x="313.5" y="28.5" class="hex-hot"/>
+    <use href="#hex" x="346.5" y="28.5" class="hex-hot"/>
+    <use href="#hex" x="379.5" y="28.5" class="hex-warm"/>
+    <use href="#hex" x="412.5" y="28.5" class="hex-sage"/>
 
     <!-- Row 2 -->
-    <use href="#hex" x="0" y="60" class="hex-sage"/>
-    <use href="#hex" x="35" y="60" class="hex-foot"/>
-    <use href="#hex" x="70" y="60" class="hex-dim"/>
-    <use href="#hex" x="140" y="60" class="hex-sage"/>
-    <use href="#hex" x="175" y="60" class="hex-river"/>
-    <use href="#hex" x="210" y="60" class="hex-river"/>
-    <use href="#hex" x="245" y="60" class="hex-warm"/>
-    <use href="#hex" x="280" y="60" class="hex-sage"/>
-    <use href="#hex" x="350" y="60" class="hex-warm"/>
-    <use href="#hex" x="385" y="60" class="hex-sage"/>
-    <use href="#hex" x="420" y="60" class="hex-dim"/>
+    <use href="#hex" x="0" y="57" class="hex-sage"/>
+    <use href="#hex" x="33" y="57" class="hex-foot"/>
+    <use href="#hex" x="66" y="57" class="hex-dim"/>
+    <use href="#hex" x="132" y="57" class="hex-sage"/>
+    <use href="#hex" x="165" y="57" class="hex-river"/>
+    <use href="#hex" x="198" y="57" class="hex-river"/>
+    <use href="#hex" x="231" y="57" class="hex-warm"/>
+    <use href="#hex" x="264" y="57" class="hex-sage"/>
+    <use href="#hex" x="330" y="57" class="hex-warm"/>
+    <use href="#hex" x="363" y="57" class="hex-sage"/>
+    <use href="#hex" x="396" y="57" class="hex-dim"/>
 
     <!-- Row 3 -->
-    <use href="#hex" x="17.5" y="90" class="hex-dim"/>
-    <use href="#hex" x="52.5" y="90" class="hex-sage"/>
-    <use href="#hex" x="122.5" y="90" class="hex-sage"/>
-    <use href="#hex" x="157.5" y="90" class="hex-river"/>
-    <use href="#hex" x="192.5" y="90" class="hex-river"/>
-    <use href="#hex" x="227.5" y="90" class="hex-sage"/>
-    <use href="#hex" x="262.5" y="90" class="hex-dim"/>
-    <use href="#hex" x="332.5" y="90" class="hex-dim"/>
-    <use href="#hex" x="367.5" y="90" class="hex-dim"/>
+    <use href="#hex" x="16.5" y="85.5" class="hex-dim"/>
+    <use href="#hex" x="49.5" y="85.5" class="hex-sage"/>
+    <use href="#hex" x="115.5" y="85.5" class="hex-sage"/>
+    <use href="#hex" x="148.5" y="85.5" class="hex-river"/>
+    <use href="#hex" x="181.5" y="85.5" class="hex-river"/>
+    <use href="#hex" x="214.5" y="85.5" class="hex-sage"/>
+    <use href="#hex" x="247.5" y="85.5" class="hex-dim"/>
+    <use href="#hex" x="313.5" y="85.5" class="hex-dim"/>
+    <use href="#hex" x="346.5" y="85.5" class="hex-dim"/>
 
     <!-- Row 4 -->
-    <use href="#hex" x="35" y="120" class="hex-dim"/>
-    <use href="#hex" x="105" y="120" class="hex-dim"/>
-    <use href="#hex" x="140" y="120" class="hex-river"/>
-    <use href="#hex" x="175" y="120" class="hex-sage"/>
-    <use href="#hex" x="245" y="120" class="hex-dim"/>
-    <use href="#hex" x="315" y="120" class="hex-dim"/>
+    <use href="#hex" x="33" y="114" class="hex-dim"/>
+    <use href="#hex" x="99" y="114" class="hex-dim"/>
+    <use href="#hex" x="132" y="114" class="hex-river"/>
+    <use href="#hex" x="165" y="114" class="hex-sage"/>
+    <use href="#hex" x="231" y="114" class="hex-dim"/>
+    <use href="#hex" x="297" y="114" class="hex-dim"/>
   </g>
 
-  <!-- Callout badges -->
-  <g transform="translate(360, 178)">
-    <rect width="246" height="42" rx="6" fill="#0d1017" fill-opacity="0.92" stroke="#f97316" stroke-width="1.2"/>
-    <text x="12" y="18" class="lbl" fill="#fdba74">★ Rocky Mountain Arsenal</text>
-    <text x="12" y="34" class="sub">Black-tailed prairie dogs · Gi* p&lt;0.05</text>
-  </g>
+  <!-- Minimal Cartographic Labels with Hairline Leaders -->
+  <line x1="121" y1="184" x2="121" y2="256" stroke="#3f3f46" stroke-width="1"/>
+  <text x="32" y="272" class="lbl">Western Foothills</text>
+  <text x="32" y="287" class="mono">Pinewoods geranium</text>
 
-  <g transform="translate(26, 256)">
-    <rect width="222" height="42" rx="6" fill="#0d1017" fill-opacity="0.92" stroke="#22c55e" stroke-width="1.2"/>
-    <text x="12" y="18" class="lbl" fill="#86efac">★ Western Foothills</text>
-    <text x="12" y="34" class="sub">Pinewoods geranium cluster</text>
-  </g>
+  <line x1="254" y1="212" x2="254" y2="256" stroke="#3f3f46" stroke-width="1"/>
+  <text x="220" y="272" class="lbl">South Platte &amp; Lakes</text>
+  <text x="220" y="287" class="mono">Mallards &amp; waterfowl</text>
 
-  <g transform="translate(274, 256)">
-    <rect width="228" height="42" rx="6" fill="#0d1017" fill-opacity="0.92" stroke="#22d3ee" stroke-width="1.2"/>
-    <text x="12" y="18" class="lbl" fill="#67e8f9">★ South Platte &amp; Lakes</text>
-    <text x="12" y="34" class="sub">Mallards · unique photographers</text>
-  </g>
+  <line x1="436" y1="158" x2="436" y2="256" stroke="#3f3f46" stroke-width="1"/>
+  <text x="418" y="272" class="lbl">Rocky Mountain Arsenal</text>
+  <text x="418" y="287" class="mono">Black-tailed prairie dogs</text>
 
-  <!-- Header -->
-  <g transform="translate(28, 32)">
-    <text x="0" y="0" class="sub" fill="#22d3ee">SPATIAL PIPELINE // EPSG:5070 HEX HOTSPOTS (DENVER METRO)</text>
-    <text x="0" y="24" font-family="Outfit, Inter, sans-serif" font-size="18" font-weight="800" fill="#f8fafc">Getis-Ord Gi* &amp; Moran's I · 6,417 Observations</text>
-  </g>
-
-  <!-- Legend -->
-  <g transform="translate(28, 336)">
-    <text x="0" y="0" class="sub">Log photographers:</text>
-    <rect x="124" y="-9" width="16" height="9" rx="2" fill="#284b44"/>
-    <rect x="144" y="-9" width="16" height="9" rx="2" fill="#9a5a26"/>
-    <rect x="164" y="-9" width="16" height="9" rx="2" fill="#ea580c"/>
-    <text x="188" y="0" class="sub">Quiet → Significant Gi* Hotspot (BH-FDR α=0.05)</text>
+  <!-- Minimal Scale Legend -->
+  <line x1="32" y1="312" x2="608" y2="312" stroke="#1f1f23" stroke-width="1"/>
+  <g transform="translate(32, 336)">
+    <text x="0" y="0" class="mono">Log photographers:</text>
+    <rect x="122" y="-8" width="14" height="8" fill="#25403c"/>
+    <rect x="139" y="-8" width="14" height="8" fill="#8a5223"/>
+    <rect x="156" y="-8" width="14" height="8" fill="#d95d1e"/>
+    <text x="180" y="0" class="mono">Quiet → Significant Gi* hotspot · 1 km equal-area hexes</text>
   </g>
 </svg>

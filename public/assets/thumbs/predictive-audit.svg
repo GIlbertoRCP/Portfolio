@@ -1,85 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="predictive-audit thumbnail showing Monte Carlo calibration and 5 of 6 audit failures">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="predictive-audit Monte Carlo null false-positive rate calibration">
   <defs>
     <style>
-      .bg { fill: #0b0f17; }
-      .grid { stroke: #182234; stroke-width: 1; }
-      .axis { stroke: #334155; stroke-width: 1.2; }
-      .title { font: 800 18px Outfit, Inter, system-ui, sans-serif; fill: #f8fafc; }
-      .sub { font: 500 11.5px "JetBrains Mono", ui-monospace, monospace; fill: #94a3b8; }
-      .tick { font: 500 10.5px "JetBrains Mono", ui-monospace, monospace; fill: #64748b; }
-      .val { font: 700 12px "JetBrains Mono", ui-monospace, monospace; }
+      .bg { fill: #0f1115; }
+      .grid { stroke: #1a1d24; stroke-width: 1; }
+      .axis { stroke: #333842; stroke-width: 1; }
+      .title { font: 600 15px Inter, system-ui, -apple-system, sans-serif; fill: #f4f4f5; }
+      .sub { font: 400 11px Inter, system-ui, -apple-system, sans-serif; fill: #8b92a1; }
+      .tick { font: 400 10.5px "JetBrains Mono", ui-monospace, monospace; fill: #71717a; }
+      .val { font: 600 11px "JetBrains Mono", ui-monospace, monospace; }
     </style>
   </defs>
   <rect width="640" height="360" class="bg"/>
-  <!-- Subtle amber top bar -->
-  <rect x="0" y="0" width="640" height="3" fill="#f59e0b"/>
 
-  <!-- Header -->
-  <g transform="translate(32, 34)">
-    <text x="0" y="0" class="sub" fill="#fbbf24">PREDICTIVE-AUDIT // MONTE CARLO NULL CALIBRATION</text>
-    <text x="0" y="26" class="title">False-Positive Rate vs. Autocorrelation (φ)</text>
-    <rect x="448" y="-14" width="128" height="24" rx="4" fill="#2b1216" stroke="#7f1d1d"/>
-    <text x="512" y="2" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#f87171">5 OF 6 FAIL</text>
+  <!-- Clean Editorial Header -->
+  <g transform="translate(36, 36)">
+    <text x="0" y="0" class="title">Null False-Positive Rate vs. Autocorrelation (φ)</text>
+    <text x="0" y="19" class="sub">400 Monte Carlo AR(1) trials under H₀ · nominal α = 5%</text>
   </g>
 
-  <!-- Plot Area x=72..596, y=104..294 (h=190) -->
+  <!-- Plot Area x=72..596, y=88..290 (h=202) -->
   <g>
-    <line x1="72" y1="104" x2="596" y2="104" class="grid"/>
-    <line x1="72" y1="151.5" x2="596" y2="151.5" class="grid"/>
-    <line x1="72" y1="199" x2="596" y2="199" class="grid"/>
-    <line x1="72" y1="246.5" x2="596" y2="246.5" class="grid"/>
-    <line x1="72" y1="294" x2="596" y2="294" class="axis"/>
-    <line x1="72" y1="104" x2="72" y2="294" class="axis"/>
+    <line x1="72" y1="88" x2="596" y2="88" class="grid"/>
+    <line x1="72" y1="138.5" x2="596" y2="138.5" class="grid"/>
+    <line x1="72" y1="189" x2="596" y2="189" class="grid"/>
+    <line x1="72" y1="239.5" x2="596" y2="239.5" class="grid"/>
+    <line x1="72" y1="290" x2="596" y2="290" class="axis"/>
+    <line x1="72" y1="88" x2="72" y2="290" class="axis"/>
 
-    <!-- Nominal 5%: y = 294 - 0.05*190 = 284.5 -->
-    <line x1="72" y1="284.5" x2="596" y2="284.5" stroke="#34d399" stroke-width="1.5" stroke-dasharray="6 4"/>
-    <text x="592" y="279" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#34d399">Nominal α = 5%</text>
+    <!-- Nominal 5%: y = 290 - 0.05*202 = 279.9 -->
+    <line x1="72" y1="279.9" x2="596" y2="279.9" stroke="#52525b" stroke-width="1.3" stroke-dasharray="5 4"/>
+    <text x="592" y="273" text-anchor="end" class="tick">5% target</text>
 
-    <text x="62" y="108" text-anchor="end" class="tick">100%</text>
-    <text x="62" y="155" text-anchor="end" class="tick">75%</text>
-    <text x="62" y="203" text-anchor="end" class="tick">50%</text>
-    <text x="62" y="250" text-anchor="end" class="tick">25%</text>
-    <text x="62" y="298" text-anchor="end" class="tick">0%</text>
+    <text x="62" y="92" text-anchor="end" class="tick">100%</text>
+    <text x="62" y="142" text-anchor="end" class="tick">75%</text>
+    <text x="62" y="193" text-anchor="end" class="tick">50%</text>
+    <text x="62" y="243" text-anchor="end" class="tick">25%</text>
+    <text x="62" y="294" text-anchor="end" class="tick">0%</text>
 
     <!-- X ticks: 0.00, 0.70, 0.90, 0.95, 0.98 at x = 72, 203, 334, 465, 596 -->
-    <text x="72" y="316" text-anchor="middle" class="tick">φ=0.00</text>
-    <text x="203" y="316" text-anchor="middle" class="tick">φ=0.70</text>
-    <text x="334" y="316" text-anchor="middle" class="tick">φ=0.90</text>
-    <text x="465" y="316" text-anchor="middle" class="tick">φ=0.95</text>
-    <text x="596" y="316" text-anchor="middle" class="tick">φ=0.98</text>
+    <text x="72" y="312" text-anchor="middle" class="tick">0.00</text>
+    <text x="203" y="312" text-anchor="middle" class="tick">0.70</text>
+    <text x="334" y="312" text-anchor="middle" class="tick">0.90</text>
+    <text x="465" y="312" text-anchor="middle" class="tick">0.95</text>
+    <text x="596" y="312" text-anchor="middle" class="tick">0.98</text>
 
-    <!-- Area under i.i.d. -->
-    <polygon fill="#f87171" opacity="0.08"
-             points="72,283.6 203,203.8 334,167.6 465,147.2 596,130.1 596,294 72,294"/>
-    <!-- i.i.d. line -->
-    <polyline fill="none" stroke="#f87171" stroke-width="3" stroke-linejoin="round"
-              points="72,283.6 203,203.8 334,167.6 465,147.2 596,130.1"/>
-    <circle cx="72" cy="283.6" r="4.5" fill="#f87171"/>
-    <circle cx="203" cy="203.8" r="4.5" fill="#f87171"/>
-    <circle cx="334" cy="167.6" r="4.5" fill="#f87171"/>
-    <circle cx="465" cy="147.2" r="4.5" fill="#f87171"/>
-    <circle cx="596" cy="130.1" r="4.5" fill="#f87171"/>
-    <text x="203" y="191" text-anchor="middle" class="val" fill="#f87171">47.5%</text>
-    <text x="334" y="155" text-anchor="middle" class="val" fill="#f87171">66.5%</text>
-    <text x="465" y="135" text-anchor="middle" class="val" fill="#f87171">77.2%</text>
-    <text x="588" y="119" text-anchor="end" class="val" fill="#f87171">86.2% (i.i.d.)</text>
+    <!-- i.i.d. line: y = 290 - fpr*202 -> [278.9, 194.1, 155.7, 134.0, 115.8] -->
+    <polyline fill="none" stroke="#ef4444" stroke-width="2.4" stroke-linejoin="round"
+              points="72,278.9 203,194.1 334,155.7 465,134.0 596,115.8"/>
+    <circle cx="72" cy="278.9" r="3.5" fill="#ef4444"/>
+    <circle cx="203" cy="194.1" r="3.5" fill="#ef4444"/>
+    <circle cx="334" cy="155.7" r="3.5" fill="#ef4444"/>
+    <circle cx="465" cy="134.0" r="3.5" fill="#ef4444"/>
+    <circle cx="596" cy="115.8" r="3.5" fill="#ef4444"/>
+    <text x="203" y="182" text-anchor="middle" class="val" fill="#f87171">47.5%</text>
+    <text x="334" y="144" text-anchor="middle" class="val" fill="#f87171">66.5%</text>
+    <text x="465" y="122" text-anchor="middle" class="val" fill="#f87171">77.2%</text>
+    <text x="588" y="104" text-anchor="end" class="val" fill="#f87171">86.2% (i.i.d.)</text>
 
-    <!-- Politis-White CBB line -->
-    <polyline fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round"
-              points="72,282.6 203,278.8 334,273.6 465,266.9 596,250.3"/>
-    <circle cx="72" cy="282.6" r="4.5" fill="#f59e0b"/>
-    <circle cx="203" cy="278.8" r="4.5" fill="#f59e0b"/>
-    <circle cx="334" cy="273.6" r="4.5" fill="#f59e0b"/>
-    <circle cx="465" cy="266.9" r="4.5" fill="#f59e0b"/>
-    <circle cx="596" cy="250.3" r="4.5" fill="#f59e0b"/>
-    <text x="203" y="268" text-anchor="middle" class="val" fill="#fbbf24">8.0%</text>
-    <text x="334" y="262" text-anchor="middle" class="val" fill="#fbbf24">10.8%</text>
-    <text x="465" y="255" text-anchor="middle" class="val" fill="#fbbf24">14.2%</text>
-    <text x="588" y="238" text-anchor="end" class="val" fill="#fbbf24">23.0% (Block CBB)</text>
+    <!-- Politis-White CBB line: y = 290 - fpr*202 -> [277.9, 273.8, 268.3, 261.2, 243.5] -->
+    <polyline fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-linejoin="round"
+              points="72,277.9 203,273.8 334,268.3 465,261.2 596,243.5"/>
+    <circle cx="72" cy="277.9" r="3.5" fill="#f59e0b"/>
+    <circle cx="203" cy="273.8" r="3.5" fill="#f59e0b"/>
+    <circle cx="334" cy="268.3" r="3.5" fill="#f59e0b"/>
+    <circle cx="465" cy="261.2" r="3.5" fill="#f59e0b"/>
+    <circle cx="596" cy="243.5" r="3.5" fill="#f59e0b"/>
+    <text x="203" y="262" text-anchor="middle" class="val" fill="#fbbf24">8.0%</text>
+    <text x="334" y="256" text-anchor="middle" class="val" fill="#fbbf24">10.8%</text>
+    <text x="465" y="249" text-anchor="middle" class="val" fill="#fbbf24">14.2%</text>
+    <text x="588" y="232" text-anchor="end" class="val" fill="#fbbf24">23.0% (Block CBB)</text>
   </g>
 
-  <!-- Footer stat bar -->
-  <text x="32" y="344" font-family="JetBrains Mono, monospace" font-size="11" fill="#94a3b8">
-    100× faster prefix-sum CBB · 500k rows in 0.28s · Diebold–Mariano HAC · GitHub Action
-  </text>
+  <text x="36" y="340" class="tick">5 of 6 audited models fail · 100× faster prefix-sum CBB · Diebold–Mariano HAC</text>
 </svg>

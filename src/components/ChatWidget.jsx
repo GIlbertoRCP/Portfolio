@@ -23,16 +23,16 @@ const PORTFOLIO_DATA = {
     response: "Ways to reach Gilberto:\n\n• Email: gilbertorcp712@gmail.com\n• Resume: [Download PDF](/Portfolio/GilbertoRomero-Cano_Resume.pdf)\n• LinkedIn: [linkedin.com/in/gromerocano](https://linkedin.com/in/gromerocano/)\n• GitHub: [github.com/GIlbertoRCP](https://github.com/GIlbertoRCP)"
   },
   raymarcher: {
-    patterns: ['raymarcher', 'black hole', 'cuda', 'webgpu', 'gpu', 'relativity', 'kerr', 'schwarzschild', 'geodesic', 'spacetime'],
-    response: "Raymarcher compiles a spacetime metric into CUDA and WebGPU ray tracers and renders black holes in real time. Its physics is checked against published results (e.g. Bardeen 1973 to 10⁻¹⁰), and the two backends agree on all 14 million test pixels. After Nsight Compute profiling (1.6× speedup), the Kerr kernel reaches 10.4 TFLOP/s on an RTX 3070.\n\nDetails: [Raymarcher case study](/Portfolio/projects/raymarcher)"
+    patterns: ['raymarcher', 'black hole', 'cuda', 'webgpu', 'gpu', 'relativity', 'kerr', 'schwarzschild', 'geodesic', 'spacetime', 'wormhole', 'autodiff'],
+    response: "Raymarcher compiles spacetime metrics (Schwarzschild, Kerr, Reissner–Nordström, Ellis wormhole) into CUDA and WebGPU ray tracers, plus forward-mode AD for live inverse spin/inclination fitting. Physics matches Bardeen (1973) to 10⁻¹⁰, all 14M CUDA/WebGPU pixels agree, and the Kerr kernel hits 10.4 TFLOP/s on an RTX 3070.\n\nDetails: [Raymarcher case study](/Portfolio/projects/raymarcher)"
   },
   audit: {
     patterns: ['audit', 'baseline', 'persistence', 'leakage', 'forecast'],
     response: "predictive-audit checks forecasting results against causal baselines (persistence, moving average, EWMA, seasonal-naive, Ridge AR) and common evaluation leaks. Gilberto ran it on 6 results—including an IEEE ICC 2021 paper and a Microsoft Azure trace—and 5 don't hold up. A prefix-sum rewrite made the block bootstrap 100× faster and cuts null false positives 5–6×.\n\nExplorer: [gilbertorcp.github.io/predictive_audit](https://gilbertorcp.github.io/predictive_audit/)\nDetails: [predictive-audit case study](/Portfolio/projects/predictive-audit)"
   },
   sdn: {
-    patterns: ['sdn', 'telemetry', 'kafka', 'self-healing', 'mininet', 'congestion', 'lstm', 'dqn', 'networking'],
-    response: "Predictive SDN was a 4-person course project: Mininet switches publish telemetry to Kafka, an LSTM forecasts congestion, and a DQN agent adjusts polling. ONNX INT8 export cut inference to 0.054 ms (3.2× faster, 73% smaller). Auditing its F1 score later inspired predictive-audit.\n\nDetails: [Predictive SDN case study](/Portfolio/projects/predictive-sdn)"
+    patterns: ['sdn', 'telemetry', 'kafka', 'self-healing', 'mininet', 'congestion', 'lstm', 'dqn', 'networking', 'autoscale', 'autoscaling', 'hpa'],
+    response: "Predictive Activation benchmarks forecast-driven autoscaling against reactive scaling and Kubernetes HPA at equal cost across 12 Azure Functions apps (6,300 simulated weeks): a hybrid GBM + reactive floor cuts bursty SLO violations by 44–99.6%. It grew out of a 4-person Kafka/LSTM/DQN/ONNX INT8 SDN project.\n\nDetails: [Predictive Activation case study](/Portfolio/projects/predictive-sdn)"
   },
   f1: {
     patterns: ['f1', 'oracle', 'formula', 'race', 'fastf1', 'xgboost', 'monte carlo'],
@@ -44,7 +44,7 @@ const PORTFOLIO_DATA = {
   },
   whispnotes: {
     patterns: ['whispnotes', 'whisp', 'notes', 'whisper', 'gemma', 'macos', 'swift', 'swiftui', 'transcription', 'speech'],
-    response: "WhispNotes is a native macOS SwiftUI note app with on-device Whisper transcription, speaker diarization, a local Gemma 3 assistant, and a knowledge graph view. Ships as a signed DMG (v1.7.0) through GitHub Releases.\n\nDetails: [WhispNotes case study](/Portfolio/projects/whisp-notes)"
+    response: "WhispNotes is a native macOS SwiftUI note app with offline Apple Speech & whisper.cpp transcription, Apple Intelligence / local Ollama AI assistant, 88-bar waveform player, and a knowledge graph view. Ships as a signed DMG (v1.8.0) through GitHub Releases.\n\nDetails: [WhispNotes case study](/Portfolio/projects/whisp-notes)"
   },
   movies: {
     patterns: ['movie', 'match', 'game', 'guess', 'multiplayer', 'socket'],
@@ -259,10 +259,9 @@ export default function ChatWidget() {
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="bg-[#0f1115] border border-slate-850 hover:bg-slate-900 text-white font-mono rounded-none px-4 py-2 text-xs font-bold shadow-flat-slate flex items-center gap-2 select-none"
+          className="bg-[#0f1115] border border-slate-800 hover:border-slate-600 text-slate-200 hover:text-white font-mono rounded-none px-4 py-2 text-xs font-medium shadow-flat-slate transition select-none"
           aria-label="Open portfolio guide"
         >
-          <span className="w-1.5 h-1.5 bg-emerald-500 animate-pulse"></span>
           Ask about my work
         </button>
       )}

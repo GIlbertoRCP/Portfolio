@@ -8,15 +8,14 @@ description: 'Native macOS note app with on-device Whisper transcription and spe
 
   {/* Project Header */}
   <header class="mb-12 border-b border-slate-900 pb-8">
-    <div class="flex flex-wrap gap-2 mb-4">
-      <span class="px-2.5 py-1 bg-cyan-950/80 border border-cyan-500/20 rounded-full text-xs font-semibold text-cyan-400">macOS app</span>
-      <span class="px-2.5 py-1 bg-slate-900 border border-slate-850 rounded-full text-xs font-semibold text-slate-400 font-mono">Swift · SwiftUI · whisper.cpp</span>
-    </div>
+    <p class="text-xs font-mono uppercase tracking-widest text-slate-500 mb-3">
+      macOS app · Swift · SwiftUI · Apple Speech · whisper.cpp
+    </p>
     <h1 class="text-4xl sm:text-5xl font-display font-extrabold text-white mb-4 leading-tight">
       WhispNotes
     </h1>
     <p class="text-lg text-slate-400 leading-relaxed font-sans max-w-3xl">
-      A Markdown note app for macOS that can record a lecture or meeting, transcribe it with Whisper, label who's speaking, and answer questions about your notes with a local Gemma 3 model. All of it runs on your Mac, with no cloud API and no local server in the background.
+      A native macOS Markdown note app that records lectures or meetings, transcribes them locally with Apple Speech or whisper.cpp, labels speakers, and answers questions about your notes using Apple Intelligence, local Ollama models, or a built-in zero-download NLP engine. Everything stays on your Mac with zero cloud uploads.
     </p>
     <div class="flex flex-wrap gap-4 mt-6">
       <a href="https://github.com/GIlbertoRCP/whispNotes/releases" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-cyan-400 hover:underline font-mono">Download (DMG) ↗</a>
@@ -33,8 +32,8 @@ description: 'Native macOS note app with on-device Whisper transcription and spe
         <span class="text-cyan-500 text-xl font-mono">01/</span> What It Does
       </h2>
       <ul class="space-y-3.5">
-        <li class="flex items-start gap-3"><span class="text-cyan-500 mt-1">✓</span><div><strong class="text-white">Record and transcribe.</strong> Whisper runs on-device and splits the transcript by speaker. Each line has a timestamp you can click to jump the audio there, and you can drop any line into your note as a quote.</div></li>
-        <li class="flex items-start gap-3"><span class="text-cyan-500 mt-1">✓</span><div><strong class="text-white">Ask your notes.</strong> A local Gemma 3 model pulls out key points and action items, makes flashcards, and answers questions about the note you have open.</div></li>
+        <li class="flex items-start gap-3"><span class="text-cyan-500 mt-1">✓</span><div><strong class="text-white">Record and transcribe.</strong> Built-in offline Apple Speech (with 45s chunking for full lectures) or local <code class="text-cyan-300">whisper.cpp</code> splits transcripts by speaker, paired with an 88-bar waveform seeker, clickable timestamps, and one-click quote insertion.</div></li>
+        <li class="flex items-start gap-3"><span class="text-cyan-500 mt-1">✓</span><div><strong class="text-white">Multi-tier local AI assistant.</strong> Runs locally via Apple Intelligence (<code class="text-cyan-300">FoundationModels</code> on macOS 26+), optional local Ollama (<code class="text-cyan-300">gemma3</code>, <code class="text-cyan-300">llama3.2</code>), or a built-in 0 MB on-device NLP engine for takeaways, action items, flashcards, and grounded Q&amp;A.</div></li>
         <li class="flex items-start gap-3"><span class="text-cyan-500 mt-1">✓</span><div><strong class="text-white">Write in Markdown.</strong> Live preview, tables, math, and wiki-style links with backlinks. A graph view shows how your notes link together.</div></li>
         <li class="flex items-start gap-3"><span class="text-cyan-500 mt-1">✓</span><div><strong class="text-white">Paste from anywhere.</strong> Pasting from a web page or a PDF turns HTML tables into Markdown tables and fixes broken bullet lists and run-together headings.</div></li>
         <li class="flex items-start gap-3"><span class="text-cyan-500 mt-1">✓</span><div><strong class="text-white">Open slides.</strong> PowerPoint and PDF decks open inside the app with their speaker notes, and you can link a note to a specific slide.</div></li>
@@ -86,7 +85,7 @@ description: 'Native macOS note app with on-device Whisper transcription and spe
       </p>
       <div class="flex flex-wrap gap-4 pt-2 font-mono">
         <a href="https://github.com/GIlbertoRCP/whispNotes/releases" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-cyan-600 hover:bg-cyan-500 text-white font-bold border border-cyan-500 shadow-flat-slate transition-all text-xs uppercase tracking-wider">
-          Download v1.7.0 &rarr;
+          Download v1.8.0 &rarr;
         </a>
         <a href="https://github.com/GIlbertoRCP/whispNotes" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-[#0f1115] hover:bg-slate-900 border border-slate-850 text-slate-300 hover:text-white shadow-flat-slate transition-all text-xs uppercase tracking-wider">
           Source code &rarr;

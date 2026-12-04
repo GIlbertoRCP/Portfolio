@@ -105,7 +105,7 @@ export default function RobotDiagram() {
   return (
     <div className="w-full h-[500px] border border-slate-850 bg-slate-950/20 rounded-none overflow-hidden relative shadow-flat-slate font-mono">
       <div className="absolute top-4 left-4 z-10 bg-slate-950 border border-slate-850 px-3 py-1.5 rounded-none text-[10px] text-slate-400 font-bold tracking-wider uppercase select-none">
-        [SYS_MAP // NODES_DRAGGABLE]
+        Hardware topology (draggable)
       </div>
       <ReactFlow 
         nodes={nodes} 

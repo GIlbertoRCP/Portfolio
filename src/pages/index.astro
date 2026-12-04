@@ -13,6 +13,13 @@ const accents = {
   emerald: { text: 'text-emerald-400', hover: 'group-hover:text-emerald-400' },
 };
 
+const heroMetrics = [
+  { value: '10.4 TFLOP/s', label: 'Kerr CUDA kernel · RTX 3070' },
+  { value: '10⁻¹⁰', label: 'Physics error vs Bardeen (1973)' },
+  { value: '100×', label: 'Faster block bootstrap CBB' },
+  { value: '180 races', label: 'Walk-forward log loss 1.24' },
+];
+
 // Top 4 flagships — locked 1:1 with the top 4 projects on the resume PDF.
 const featured = [
   {
@@ -20,9 +27,9 @@ const featured = [
     slug: 'raymarcher',
     thumb: 'raymarcher.jpg',
     accent: 'blue',
-    summary: 'A compiler turns a spacetime metric into CUDA and WebGPU ray tracers that render black holes and wormholes in real time, and can run backwards to fit a black hole’s spin from an image.',
+    summary: 'Compiles spacetime metrics (black holes & Ellis wormholes) into CUDA and WebGPU ray tracers, plus forward-mode AD for live inverse spin/inclination fitting.',
     result: 'Matches Bardeen (1973) to 10⁻¹⁰, hits 10.4 TFLOP/s on an RTX 3070 (1.6× Nsight speedup), and agrees across all 14M CUDA/WebGPU test pixels.',
-    tags: ['CUDA C++', 'WebGPU', 'TypeScript'],
+    tags: ['CUDA C++', 'WebGPU', 'Forward-Mode AD'],
     code: 'https://github.com/GIlbertoRCP/raymarcher',
     live: 'https://gilbertorcp.github.io/raymarcher/',
   },
@@ -39,11 +46,11 @@ const featured = [
     liveLabel: 'Explorer',
   },
   {
-    title: 'Automata F1',
+    title: 'F1 Winner Oracle',
     slug: 'f1-oracle',
-    thumb: 'f1-oracle.webp',
+    thumb: 'f1-oracle.jpg',
     accent: 'purple',
-    summary: 'F1 site with a 3D wireframe car, live OpenF1 telemetry and a race simulator, built around calibrated win odds frozen before each race in a hash-chained log and scored in public.',
+    summary: 'Calibrated race-winner odds, frozen before each race in a SHA-256 hash-chained log and scored in public.',
     result: 'Log loss 1.24 vs 1.53 for “pole sitter wins” across 180 walk-forward races (95% CI excludes 0); 60% top-1 across 5 live scored races.',
     tags: ['Python', 'GitHub Actions', 'JavaScript'],
     code: 'https://github.com/GIlbertoRCP/F1-Prediction',
@@ -69,7 +76,7 @@ const supporting = [
     title: 'WhispNotes',
     slug: 'whisp-notes',
     accent: 'cyan',
-    summary: 'Native macOS SwiftUI note app with on-device whisper.cpp transcription, speaker diarization, a local Gemma 3 assistant, and a force-directed note graph. Ships as a signed DMG (v1.7.0) via GitHub Releases with CI.',
+    summary: 'Native macOS SwiftUI note app with offline Apple Speech & whisper.cpp transcription, Apple Intelligence / local Ollama AI assistant, 88-bar waveform player, and note graph. Ships as a signed DMG (v1.8.0) with CI.',
     tags: ['Swift', 'SwiftUI', 'whisper.cpp'],
     code: 'https://github.com/GIlbertoRCP/whispNotes',
     live: 'https://github.com/GIlbertoRCP/whispNotes/releases',
@@ -84,11 +91,11 @@ const supporting = [
     code: 'https://github.com/GIlbertoRCP/Humanoid-locomotion',
   },
   {
-    title: 'Predictive SDN (team of 4)',
+    title: 'Predictive Activation (Autoscaling & SDN)',
     slug: 'predictive-sdn',
     accent: 'blue',
-    summary: 'Mininet + Ryu switches streaming telemetry over Kafka to a FastAPI LSTM/DQN service. ONNX INT8 export cut inference to 0.054 ms (3.2× faster, 73% smaller); auditing its F1 score later inspired predictive-audit.',
-    tags: ['Kafka', 'PyTorch', 'ONNX INT8'],
+    summary: 'Equal-cost forecast-driven autoscaling benchmark across 12 Azure Functions apps (6,300 simulated weeks): hybrid GBM + reactive floor cuts bursty SLO violations 44–99.6%. Grown out of our 4-person Kafka/LSTM/ONNX INT8 SDN project.',
+    tags: ['GBM', 'Kafka', 'ONNX INT8'],
     code: 'https://github.com/GIlbertoRCP/Predictive_Activation',
   },
   {
@@ -140,45 +147,87 @@ const certs = [
 <Layout>
   <main class="max-w-5xl mx-auto px-4 sm:px-6 py-12 md:py-20 space-y-24">
 
-    <!-- Hero Section -->
-    <section class="space-y-8">
-      <div class="space-y-4">
-        <h1 class="text-4xl sm:text-6xl font-display font-extrabold tracking-tight text-white leading-none">
-          Gilberto Romero-Cano
-        </h1>
-        <p class="text-sm font-mono text-slate-400 uppercase tracking-widest">
-          CS student · GPU computing · ML evaluation · data systems
+    <!-- 2-Column Editorial Hero -->
+    <section class="grid lg:grid-cols-[1.2fr_1fr] gap-10 lg:gap-12 items-start">
+      <!-- Left: Identity & Positioning -->
+      <div class="space-y-6">
+        <div class="space-y-3">
+          <h1 class="text-4xl sm:text-5xl font-display font-extrabold tracking-tight text-white leading-[1.05]">
+            Gilberto Romero-Cano
+          </h1>
+          <p class="text-xs sm:text-sm font-mono text-slate-500 uppercase tracking-widest">
+            CS student · GPU computing · ML evaluation · data systems
+          </p>
+        </div>
+
+        <p class="text-base text-slate-300 leading-relaxed max-w-2xl">
+          Computer Science student at <strong class="text-white">CU Denver</strong> (May 2027). I build GPU and data-heavy systems and then check whether they actually work—validating a black-hole renderer against published physics, scoring forecasts against baselines in public, and reporting what didn't pan out.
         </p>
+
+        <p class="text-sm text-slate-400 leading-relaxed max-w-2xl">
+          <strong class="text-slate-200">Looking for:</strong> ML engineering internships and new-grad roles, especially GPU performance or model evaluation.
+        </p>
+
+        <!-- Contact & One-Click Copy Row -->
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-400 font-mono border-y border-slate-850 py-3">
+          <span>Denver, CO</span>
+          <button
+            type="button"
+            data-copy-email="gilbertorcp712@gmail.com"
+            class="inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition underline decoration-slate-700 underline-offset-4 hover:decoration-slate-400"
+            title="Copy email to clipboard"
+          >
+            <span data-copy-label>gilbertorcp712@gmail.com</span>
+          </button>
+          <a href="https://linkedin.com/in/gromerocano/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">LinkedIn ↗</a>
+          <a href="https://github.com/GIlbertoRCP" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">GitHub ↗</a>
+          <a href={`${base}/GilbertoRomero-Cano_Resume.pdf`} target="_blank" rel="noopener" class="hover:text-white transition">Resume (PDF) ↗</a>
+        </div>
+
+        <div class="flex flex-wrap gap-3.5 font-mono pt-1">
+          <a href="#projects" class="px-5 py-2.5 bg-white hover:bg-slate-200 text-slate-950 font-bold border border-white transition text-xs sm:text-sm uppercase tracking-wider">
+            See projects &rarr;
+          </a>
+          <a href={`${base}/about`} class="px-5 py-2.5 bg-[#0f1115] hover:bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white transition text-xs sm:text-sm uppercase tracking-wider">
+            About
+          </a>
+        </div>
       </div>
 
-      <p class="text-base text-slate-300 leading-relaxed max-w-3xl">
-        I'm a Computer Science student at <strong class="text-white">CU Denver</strong> (graduating May 2027). I build GPU and data-heavy systems and then check whether they actually work. That means validating a black-hole renderer against published physics, scoring forecasts against baselines in public, and reporting the results that didn't pan out.
-      </p>
+      <!-- Right: Raymarcher Live Preview + Monochrome Measured Strip -->
+      <div class="space-y-3">
+        <figure class="bg-[#0f1115] border border-slate-850 overflow-hidden group transition hover:border-slate-700">
+          <a href="https://gilbertorcp.github.io/raymarcher/" target="_blank" rel="noopener noreferrer" class="block overflow-hidden bg-black">
+            <img
+              src={`${base}/assets/raymarcher/playground-kerr.jpg`}
+              alt="Kerr black hole rendered in real time by the WebGPU and CUDA metric compiler"
+              width="640"
+              height="360"
+              class="w-full aspect-[16/10] object-cover transition duration-500 group-hover:scale-[1.02]"
+            />
+          </a>
+          <figcaption class="px-3.5 py-2.5 border-t border-slate-850 flex items-center justify-between gap-2 font-mono text-[11px] text-slate-400">
+            <span class="truncate">Raymarcher · Kerr black hole</span>
+            <a href="https://gilbertorcp.github.io/raymarcher/" target="_blank" rel="noopener noreferrer" class="text-slate-200 hover:text-white shrink-0">
+              WebGPU playground ↗
+            </a>
+          </figcaption>
+        </figure>
 
-      <p class="text-base text-slate-300 leading-relaxed max-w-3xl">
-        <strong class="text-white">Looking for:</strong> ML engineering internships and new-grad roles, especially work on GPU performance or model evaluation.
-      </p>
-
-      <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-400 font-mono border-y border-slate-850 py-3">
-        <span>Denver, CO</span>
-        <a href="mailto:gilbertorcp712@gmail.com" class="hover:text-blue-400 transition">gilbertorcp712@gmail.com</a>
-        <a href="https://linkedin.com/in/gromerocano/" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400 transition">LinkedIn</a>
-        <a href="https://github.com/GIlbertoRCP" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400 transition">GitHub</a>
-        <a href={`${base}/GilbertoRomero-Cano_Resume.pdf`} target="_blank" rel="noopener" class="hover:text-blue-400 transition">Resume (PDF)</a>
-      </div>
-
-      <div class="flex flex-wrap gap-4 font-mono">
-        <a href="#projects" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold border border-blue-500 shadow-flat-slate transition-all text-sm uppercase tracking-wider">
-          See projects &rarr;
-        </a>
-        <a href={`${base}/about`} class="px-5 py-2.5 bg-[#0f1115] hover:bg-slate-900 border border-slate-850 text-slate-300 hover:text-white shadow-flat-slate transition-all text-sm uppercase tracking-wider">
-          About me
-        </a>
+        <!-- Unified Monochrome Proof Grid -->
+        <div class="grid grid-cols-2 border border-slate-850 bg-[#0f1115] divide-x divide-y divide-slate-850 font-mono">
+          {heroMetrics.map((m) => (
+            <div class="px-3.5 py-2.5">
+              <div class="text-sm font-bold text-white">{m.value}</div>
+              <div class="text-[11px] text-slate-500 mt-0.5 leading-snug">{m.label}</div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
 
     <!-- Flagship Projects (Top 4 — Resume Parity) -->
-    <section id="projects" class="space-y-8 scroll-mt-20">
+    <section id="projects" class="space-y-8 scroll-mt-20 reveal">
       <div class="border-b border-slate-850 pb-4">
         <h2 class="text-2xl font-display font-extrabold text-white tracking-tight">Featured projects</h2>
         <p class="text-sm text-slate-400 mt-1">Four flagship systems matching my resume. Each card lists one measured result; the case study covers how it was verified.</p>
@@ -188,11 +237,21 @@ const certs = [
         {featured.map((p) => {
           const a = accents[p.accent];
           return (
-            <article class="bg-[#0f1115] border border-slate-850 flex flex-col transition-all duration-200 hover:border-slate-700 shadow-flat-slate group overflow-hidden">
-              <a href={`${base}/projects/${p.slug}`} class="block" tabindex="-1" aria-hidden="true">
-                <img src={`${base}/assets/thumbs/${p.thumb}`} alt="" width="640" height="360" loading="lazy" class="w-full aspect-video object-cover border-b border-slate-850 bg-slate-950" />
+            <article
+              data-spotlight
+              class="bg-[#0f1115] border border-slate-850 flex flex-col transition-all duration-200 hover:border-slate-700 hover:-translate-y-0.5 shadow-flat-slate group overflow-hidden"
+            >
+              <a href={`${base}/projects/${p.slug}`} class="block relative overflow-hidden bg-slate-950 border-b border-slate-850" tabindex="-1" aria-hidden="true">
+                <img
+                  src={`${base}/assets/thumbs/${p.thumb}`}
+                  alt=""
+                  width="640"
+                  height="360"
+                  loading="lazy"
+                  class="w-full aspect-video object-cover transition duration-500 group-hover:scale-[1.02]"
+                />
               </a>
-              <div class="p-6 flex flex-col flex-grow">
+              <div class="p-6 flex flex-col flex-grow relative z-10">
                 <h3 class={`text-lg font-display font-extrabold text-white mb-2 tracking-tight transition ${a.hover}`}>
                   <a href={`${base}/projects/${p.slug}`}>{p.title}</a>
                 </h3>
@@ -203,8 +262,8 @@ const certs = [
                 </div>
                 <div class="flex flex-wrap gap-4 font-mono text-sm font-bold">
                   <a href={`${base}/projects/${p.slug}`} class={`${a.text} hover:underline`}>Case study &rarr;</a>
-                  {p.code && <a href={p.code} target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white">Code ↗</a>}
-                  {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white">{p.liveLabel ?? 'Live'} ↗</a>}
+                  {p.code && <a href={p.code} target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white transition">Code ↗</a>}
+                  {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white transition">{p.liveLabel ?? 'Live'} ↗</a>}
                 </div>
               </div>
             </article>
@@ -214,7 +273,7 @@ const certs = [
     </section>
 
     <!-- Supporting Projects -->
-    <section class="space-y-8">
+    <section class="space-y-8 reveal">
       <div class="border-b border-slate-850 pb-4">
         <h2 class="text-2xl font-display font-extrabold text-white tracking-tight">More projects</h2>
         <p class="text-sm text-slate-400 mt-1">Shipped desktop apps, reinforcement learning, networking, and embedded hardware.</p>
@@ -224,18 +283,23 @@ const certs = [
         {supporting.map((p) => {
           const a = accents[p.accent];
           return (
-            <article class="bg-[#0f1115] border border-slate-850 p-5 flex flex-col transition-all duration-200 hover:border-slate-700 shadow-flat-slate group">
-              <h3 class={`text-base font-display font-bold text-white mb-2 tracking-tight transition ${a.hover}`}>
-                <a href={`${base}/projects/${p.slug}`}>{p.title}</a>
-              </h3>
-              <p class="text-slate-400 text-sm leading-relaxed mb-4">{p.summary}</p>
-              <div class="flex flex-wrap gap-1.5 mb-4 font-mono text-xs mt-auto">
-                {p.tags.map((t) => <span class="px-2 py-0.5 bg-slate-900 border border-slate-850 text-slate-400">{t}</span>)}
-              </div>
-              <div class="flex flex-wrap gap-4 font-mono text-sm font-bold">
-                <a href={`${base}/projects/${p.slug}`} class={`${a.text} hover:underline`}>Case study &rarr;</a>
-                {p.code && <a href={p.code} target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white">Code ↗</a>}
-                {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white">{p.liveLabel ?? 'Live'} ↗</a>}
+            <article
+              data-spotlight
+              class="bg-[#0f1115] border border-slate-850 p-5 flex flex-col transition-all duration-200 hover:border-slate-700 hover:-translate-y-0.5 shadow-flat-slate group"
+            >
+              <div class="relative z-10 flex flex-col flex-grow">
+                <h3 class={`text-base font-display font-bold text-white mb-2 tracking-tight transition ${a.hover}`}>
+                  <a href={`${base}/projects/${p.slug}`}>{p.title}</a>
+                </h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-4">{p.summary}</p>
+                <div class="flex flex-wrap gap-1.5 mb-4 font-mono text-xs mt-auto">
+                  {p.tags.map((t) => <span class="px-2 py-0.5 bg-slate-900 border border-slate-850 text-slate-400">{t}</span>)}
+                </div>
+                <div class="flex flex-wrap gap-4 font-mono text-sm font-bold">
+                  <a href={`${base}/projects/${p.slug}`} class={`${a.text} hover:underline`}>Case study &rarr;</a>
+                  {p.code && <a href={p.code} target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white transition">Code ↗</a>}
+                  {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white transition">{p.liveLabel ?? 'Live'} ↗</a>}
+                </div>
               </div>
             </article>
           );
@@ -249,14 +313,14 @@ const certs = [
           {archive.map((p) => {
             const a = accents[p.accent];
             return (
-              <article class="bg-slate-950/70 border border-slate-850/80 p-4 flex flex-col transition hover:border-slate-700 group">
+              <article class="bg-slate-950/70 border border-slate-850 p-4 flex flex-col transition hover:border-slate-700 group">
                 <div class="flex items-baseline justify-between gap-2 mb-1.5">
                   <h4 class={`text-sm font-display font-bold text-slate-200 transition ${a.hover}`}>
                     <a href={`${base}/projects/${p.slug}`}>{p.title}</a>
                   </h4>
                   <div class="flex gap-3 font-mono text-xs font-bold shrink-0">
                     <a href={`${base}/projects/${p.slug}`} class={`${a.text} hover:underline`}>Details &rarr;</a>
-                    {p.code && <a href={p.code} target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-white">Code ↗</a>}
+                    {p.code && <a href={p.code} target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-white transition">Code ↗</a>}
                   </div>
                 </div>
                 <p class="text-slate-400 text-xs leading-relaxed mb-3">{p.summary}</p>
@@ -271,14 +335,14 @@ const certs = [
     </section>
 
     <!-- Skills -->
-    <section class="space-y-8">
+    <section class="space-y-8 reveal">
       <div class="border-b border-slate-850 pb-4">
         <h2 class="text-2xl font-display font-extrabold text-white tracking-tight">Skills</h2>
         <p class="text-sm text-slate-400 mt-1">Grouped by what I use them for. Each one appears in at least one project above.</p>
       </div>
       <dl class="border border-slate-850 divide-y divide-slate-850 bg-slate-950">
         {skills.map((s) => (
-          <div class="grid sm:grid-cols-[200px_1fr] gap-1 sm:gap-6 p-4">
+          <div class="grid sm:grid-cols-[200px_1fr] gap-1 sm:gap-6 p-4 hover:bg-slate-900/40 transition">
             <dt class="text-sm font-mono font-bold text-white">{s.area}</dt>
             <dd class="text-sm text-slate-400">{s.items}</dd>
           </div>
@@ -287,13 +351,13 @@ const certs = [
     </section>
 
     <!-- Certifications -->
-    <section class="space-y-6">
+    <section class="space-y-6 reveal">
       <div class="border-b border-slate-850 pb-4">
         <h2 class="text-2xl font-display font-extrabold text-white tracking-tight">Certifications</h2>
       </div>
       <ul class="space-y-3">
         {certs.map((c) => (
-          <li class="bg-[#0f1115] border border-slate-850 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <li class="bg-[#0f1115] border border-slate-850 hover:border-slate-700 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 transition">
             <div>
               <p class="text-sm font-semibold text-white">{c.name}</p>
               <p class="text-xs text-slate-500 mt-0.5">NVIDIA Deep Learning Institute · {c.issued}</p>
